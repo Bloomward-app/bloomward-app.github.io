@@ -17,10 +17,13 @@ const ShareP = window.capacitorShare?.Share;
 const LN = window.capacitorLocalNotifications?.LocalNotifications;
 const SB = window.capacitorStatusBar?.StatusBar;
 
-const KEY = 'lebenskompass-v1', HKEY = 'lebenskompass-history';
+const KEY = 'lebenskompass-v1', OLD_HKEY = 'lebenskompass-history';
 const Store = {
   async get(k) {
     try { if (native && Pref) return (await Pref.get({ key: k })).value; return localStorage.getItem(k); } catch (e) { return null; }
+  },
+  async del(k) {
+    try { if (native && Pref) await Pref.remove({ key: k }); else localStorage.removeItem(k); } catch (e) {}
   },
   async set(k, v) {
     try { if (native && Pref) await Pref.set({ key: k, value: v }); else localStorage.setItem(k, v); } catch (e) {}
@@ -29,11 +32,12 @@ const Store = {
 
 // ---------- Zustand ----------
 const fresh = () => ({ r: {}, v: {}, step: 0, lang: null, j: ['', '', ''], rem: { on: false, day: 1, time: '18:00' } });
-let S = fresh(), H = [], T = I18N.de;
+let S = fresh(), T = I18N.de;
+// Läuft die Web-Version auf der Website (nicht in der iPhone-App)?
+const onSite = !native && /\/app\/(index\.html)?$/.test(location.pathname);
 const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const save = () => Store.set(KEY, JSON.stringify(S));
-const saveH = () => Store.set(HKEY, JSON.stringify(H));
 const marked = () => Object.values(S.r).filter(x => x > 0).length;
 const answered = () => Object.keys(S.v).length;
 const drv = k => ({ k, ...T.drivers[k] });
@@ -74,7 +78,7 @@ function renderStatic() {
   $('lang').innerHTML = LANGS.map(l => `<option value="${l}"${l === S.lang ? ' selected' : ''}>${I18N[l].name}</option>`).join('');
   $('cmp').setAttribute('aria-label', T.ui.compassH);
   // Nur in der Web-Version auf der Website: Links zu Startseite, Datenschutz, Impressum
-  if (!native && /\/app\/(index\.html)?$/.test(location.pathname)) {
+  if (onSite) {
     const f = $('sitelinks'); f.hidden = false;
     f.innerHTML = `<a href="../index.html">${T.ui.site}</a><a href="../datenschutz.html">${T.ui.privacy}</a><a href="../impressum.html">${T.ui.imprint}</a>`;
   }
@@ -117,7 +121,6 @@ function counts() {
   $('vc').textContent = T.ui.answered(n, V.length);
   $('c0').textContent = m ? `(${m})` : '';
   $('c1').textContent = n ? `(${n}/${V.length})` : '';
-  $('c3').textContent = H.length ? `(${H.length})` : '';
 }
 
 function weekdays() {
@@ -143,6 +146,7 @@ function renderRes() {
     <div><b>${u.step}</b>${d.st}</div></div></article>`).join('')}</div>
   <h3 class="sub">${u.allH}</h3>
   <div class="bars">${bars(r)}</div>
+  ${coffeeBox()}
   ${fav.length || likes.length ? `<h3 class="sub">${u.nowH}</h3><div class="chips">${fav.concat(likes).map(x => `<span>${x}</span>`).join('')}</div><p class="ok">${u.nowNote}</p>` : ''}
   ${tryA.length ? `<h3 class="sub">${u.tryH}</h3><div class="chips try">${tryA.map(x => `<span>${x}</span>`).join('')}</div><p class="ok">${u.tryNote}</p>` : ''}
   <h3 class="sub">${u.qH}</h3>
@@ -154,23 +158,10 @@ function renderRes() {
       <button class="btn${S.rem.on ? ' ghost' : ''}" id="rbtn">${S.rem.on ? u.remOff : u.remOn}</button>
     </div>
     <p class="ok" id="rmsg" aria-live="polite">${S.rem.on ? u.remActive : native ? '' : u.remWeb}</p></div>
-  <div class="row"><button class="btn coral" id="savebtn">${u.save}</button><button class="btn" id="share">${u.share}</button><span class="ok" id="cmsg" aria-live="polite"></span><button class="btn ghost" id="reset">${u.reset}</button></div>
+  <div class="row"><button class="btn coral" id="share">${u.share}</button><span class="ok" id="cmsg" aria-live="polite"></span><button class="btn ghost" id="reset">${u.reset}</button></div>
   <p class="note">${u.note}</p>`;
 }
 const bars = r => r.map((d, i) => `<div class="bar${i < 3 ? ' hi' : ''}"><span>${d.s}</span><div><i style="width:${Math.round(Math.max(2, d.rel * 100))}%"></i></div></div>`).join('');
-
-function renderHist() {
-  const u = T.ui;
-  if (!H.length) { $('hist').innerHTML = `<p class="ok">${u.histEmpty}</p>`; return; }
-  const df = new Intl.DateTimeFormat(S.lang, { dateStyle: 'long', timeStyle: 'short' });
-  $('hist').innerHTML = H.map((h, idx) => {
-    const r = rank(h.sc), qs = u.q(r[0].s, r[1].s), notes = (h.j || []).map((x, i) => [qs[i], x]).filter(x => x[1] && x[1].trim());
-    return `<article><time>${esc(df.format(new Date(h.t)))}</time><p class="formula">${u.formula(r[0], r[1], r[2])}</p>
-    <div class="bars">${bars(r)}</div>
-    ${notes.length ? `<details><summary>${u.notes}</summary><dl>${notes.map(([q, x]) => `<dt>${q}</dt><dd>${esc(x)}</dd>`).join('')}</dl></details>` : ''}
-    <div class="row"><button class="btn ghost" data-del="${idx}">${u.del}</button></div></article>`;
-  }).join('');
-}
 
 function summary() {
   const u = T.ui, r = rank(scoreMap()), t = r.slice(0, 3);
@@ -183,13 +174,43 @@ function summary() {
 
 function go(s) {
   S.step = s;
-  [0, 1, 2, 3].forEach(i => { $('s' + i).hidden = i !== s; $('t' + i).setAttribute('aria-current', i === s); });
-  if (s === 2) renderRes();
-  if (s === 3) renderHist();
+  [0, 1, 2].forEach(i => { $('s' + i).hidden = i !== s; $('t' + i).setAttribute('aria-current', i === s); });
+  if (s === 2) { renderRes(); if (marked() || answered()) countOnce('ergebnis-angezeigt', 'Ergebnis angezeigt'); }
   save();
 }
 function refresh() { counts(); drawCompass(); save(); }
 function renderAll() { T = I18N[S.lang]; renderStatic(); renderActs(); renderVals(); refresh(); go(S.step); }
+
+// ---------- Website: Kaffee-Banner und anonyme Zählung (nur Web-Version, nie in der iPhone-App) ----------
+function siteReady() {
+  const C = window.SITE;
+  return !!(onSite && C && C.name && C.street && C.city && C.email && /^https:\/\//i.test(C.coffee || ''));
+}
+function coffeeBox() {
+  if (!siteReady()) return '';
+  const u = T.ui;
+  return `<div class="coffee"><h3>${u.coffeeH}</h3><p>${u.coffeeP}</p><a class="btn" id="coffeeBtn" href="${esc(window.SITE.coffee)}" target="_blank" rel="noopener">${u.coffeeBtn}</a></div>`;
+}
+function count(path, title) { try { window.goatcounter?.count?.({ path, title, event: true }); } catch (e) {} }
+const counted = {};
+function countOnce(path, title) { if (!counted[path] && window.goatcounter?.count) { counted[path] = 1; count(path, title); } }
+function loadSite() {
+  if (!onSite) return;
+  const s = document.createElement('script');
+  s.src = '../config.js';
+  s.onload = () => {
+    const code = window.SITE?.counter;
+    if (/^[a-z0-9-]{2,40}$/.test(code || '')) {
+      const g = document.createElement('script');
+      g.async = true; g.src = 'https://gc.zgo.at/count.js';
+      g.dataset.goatcounter = `https://${code}.goatcounter.com/count`;
+      g.onload = () => { if (S.step === 2 && (marked() || answered())) countOnce('ergebnis-angezeigt', 'Ergebnis angezeigt'); };
+      document.head.appendChild(g);
+    }
+    if (S.step === 2) renderRes();
+  };
+  document.head.appendChild(s);
+}
 
 // ---------- Erinnerung (nur in der App) ----------
 async function schedule() {
@@ -237,23 +258,15 @@ document.addEventListener('change', e => {
   if (e.target.id === 'rtime' && e.target.value) { S.rem.time = e.target.value; save(); schedule(); }
 });
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-s],[data-go],[data-del],button');
+  const t = e.target.closest('[data-s],[data-go],button,a#coffeeBtn');
   if (!t) return;
   if (t.dataset.s != null || t.dataset.go != null) {
     go(+(t.dataset.s ?? t.dataset.go));
     if (t.dataset.go != null) scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
-  if (t.dataset.del != null) {
-    if (t.dataset.sure) { H.splice(+t.dataset.del, 1); saveH(); renderHist(); counts(); }
-    else { t.dataset.sure = 1; t.textContent = T.ui.delSure; }
-    return;
-  }
+  if (t.id === 'coffeeBtn') { count('kaffee-geklickt', 'Kaffee geklickt'); return; }
   if (t.id === 'rbtn') return toggleRem();
-  if (t.id === 'savebtn') {
-    H.unshift({ t: Date.now(), sc: scoreMap(), j: S.j.slice() });
-    saveH(); counts(); $('cmsg').textContent = T.ui.saved; return;
-  }
   if (t.id === 'share') {
     const text = summary(), msg = $('cmsg');
     try {
@@ -278,9 +291,11 @@ async function boot(d) {
   else {
     try { const x = JSON.parse(await Store.get(KEY)); if (x && x.r) S = { ...fresh(), ...x }; } catch (e) {}
   }
-  try { const h = JSON.parse(await Store.get(HKEY)); if (Array.isArray(h)) H = h; } catch (e) {}
+  Store.del(OLD_HKEY); // früherer Verlauf wird nicht mehr gespeichert
+  if (S.step > 2) S.step = 2;
   S.lang = pickLang();
   renderAll();
+  loadSite();
   const ro = new ResizeObserver(drawCompass); ro.observe($('cmp'));
   if (native) { SB?.setStyle({ style: 'LIGHT' }).catch(() => {}); if (S.rem.on) schedule(); }
 }
