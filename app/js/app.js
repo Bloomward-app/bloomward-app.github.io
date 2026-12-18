@@ -3,7 +3,7 @@
 // Gewichtung jeder Tätigkeit (gleiche Reihenfolge wie acts in i18n.js)
 const W = ['kre2 ruh1','kre2 ver1','kre2 ler1','kre1 mei2','kre1 ver1 hel1','kre2 ord1','ver2','ver1 fue1 ord1','ver2 ruh1','hel2 ver1','hel2 fue1','hel1 ler1 fue1','hel1 ruh2','ler2','ler2 mei1','ler1 mei2','ler2 ver1','mei2 abe1','mei2 ord1','mei2','fre2 abe2','fre2 fue1','abe2 fre1','abe2 ler1','abe2','fue2 ver1','fue2','fue2 hel1','fue1 fre1 hel1','ord2','ord2','ord2 ruh1','ruh2 abe1','ruh2','ruh2 fre1','fre1 ler1 mei1','ver1 kre1 hel1','hel2 fue1','fre2','ord2 mei1','kre2 mei1 ler1','ler2 mei1','ler2 ord1'];
 // Themengruppe je Tätigkeit (Index in groups)
-const GA = [0,0,0,0,0,0,1,1,1,1,1,1,5,2,2,2,2,3,2,2,3,3,3,3,3,4,4,4,4,4,4,4,5,5,5,2,1,1,3,4,2,2,2];
+const GA = [0,0,0,0,0,0,1,1,1,1,1,1,5,2,2,2,2,2,2,2,3,3,3,3,3,4,4,4,4,4,4,4,5,5,5,2,1,1,3,4,2,2,2];
 const A = W.map((w, i) => ({ id: 'a' + i, i, w: Object.fromEntries(w.split(' ').map(x => [x.slice(0, 3), +x[3]])) }));
 // Zu welchem Antreiber gehört welche Aussage (gleiche Reihenfolge wie vals)
 const VK = ['kre','ver','hel','ler','mei','fre','abe','fue','ord','ruh','kre','ver','hel','ler','mei','fre','abe','fue','ord','ruh'];
@@ -89,7 +89,7 @@ function renderStatic() {
 const lbl = s => ['', T.ui.like, T.ui.love][s];
 function renderActs() {
   const btn = a => { const s = S.r[a.id] || 0; return `<button id="${a.id}" class="s${s}" aria-pressed="${s > 0}"><span>${T.acts[a.i]}</span><small>${lbl(s)}</small></button>`; };
-  $('acts').innerHTML = T.ui.groups.map((g, gi) => `<h3 class="ag">${g}</h3>${A.filter(a => GA[a.i] === gi).map(btn).join('')}`).join('');
+  $('acts').innerHTML = [0, 1, 5, 2, 3, 4].map(gi => `<h3 class="ag">${T.ui.groups[gi]}</h3>${A.filter(a => GA[a.i] === gi).map(btn).join('')}`).join('');
 }
 function renderVals() {
   $('vals').innerHTML = V.map(v => `<li><span>${T.vals[v.i]}</span><div class="scale" role="group" aria-label="${esc(T.vals[v.i])}">${[1, 2, 3, 4, 5].map(n => `<button id="${v.id}-${n}" data-v="${v.id}" data-n="${n}" class="${S.v[v.id] === n ? 'on' : ''}" aria-pressed="${S.v[v.id] === n}">${n}</button>`).join('')}</div></li>`).join('');
@@ -134,22 +134,28 @@ function renderRes() {
   const r = rank(scoreMap()), [a, b, c] = r, t3 = r.slice(0, 3);
   // Wer „Helfen“ und „Ruhe“ oben hat (oder viel Zeit für sich braucht), bekommt sanftere Tipps statt noch mehr Aufgaben
   const gentle = t3.some(d => d.k === 'hel') && (t3.some(d => d.k === 'ruh') || S.v.v19 >= 4);
-  const tip = d => gentle && d.k === 'hel' ? { ...d, id: d.id2, sh: d.sh2, st: d.st2 } : d;
+  const tip = d => gentle && d.k === 'hel' ? { ...d, id: d.id2, sh: d.sh2, st: d.st2, soft: true } : d;
+  const topK = new Set(t3.map(d => d.k)), GIVE = [4,7,9,10,11,37];
+  // nur vorschlagen, was vor allem zu einem der drei stärksten Antreiber gehört; Abgewähltes nicht
+  const fits = x => { const mx = Math.max(...Object.values(x.w)); return Object.entries(x.w).some(([k, v]) => v === mx && topK.has(k)); };
   const fav = A.filter(x => S.r[x.id] === 2).map(x => T.acts[x.i]);
   const likes = A.filter(x => S.r[x.id] === 1).map(x => T.acts[x.i]);
-  const tryA = A.filter(x => !S.r[x.id]).map(x => ({ t: T.acts[x.i], f: t3.reduce((s, d, i) => s + (x.w[d.k] || 0) * (3 - i), 0) })).filter(x => x.f > 0).sort((x, y) => y.f - x.f).slice(0, 6).map(x => x.t);
+  const tryA = A.filter(x => !S.r[x.id] && !S.off?.[x.id] && fits(x) && !(gentle && (GIVE.includes(x.i) || x.w.hel))).map(x => ({ t: T.acts[x.i], f: t3.reduce((s, d, i) => s + (x.w[d.k] || 0) * (3 - i), 0) })).filter(x => x.f > 0).sort((x, y) => y.f - x.f).slice(0, 6).map(x => x.t);
   $('res').innerHTML = `
   ${n < V.length ? `<div class="hint"><p>${u.partial(n, V.length)}</p><button class="btn ghost" data-go="1">${u.goOn}</button></div>` : m < 8 ? `<p class="hint">${u.thin(V.length)}</p>` : ''}
   <div class="top">${t3.map(tip).map((d, i) => `<article><div class="medal">${i + 1}</div><h3>${d.n}</h3><p>${d.d}</p>
-    <div class="det"><div><b>${u.bloom}</b><ul>${d.id.map(x => `<li>${x}</li>`).join('')}</ul></div>
+    <div class="det"><div><b>${d.soft ? u.bloom2 : u.bloom}</b><ul>${d.id.map(x => `<li>${x}</li>`).join('')}</ul></div>
     <div><b>${u.watch}</b>${d.sh}</div>
     <div><b>${u.step}</b>${d.st}</div>
-    <div><b>${u.job}</b>${d.job}</div></div></article>`).join('')}</div>
+    <div><b>${u.job}</b><p class="jq">${d.jq}</p><p class="jf">${d.jf}</p></div></div></article>`).join('')}</div>
+  <div class="dec"><h3>${u.decH}</h3><p>${u.decP}</p><ol>${t3.map(d => `<li>${d.jq}</li>`).join('')}</ol></div>
   <h3 class="sub">${u.allH}</h3>
   <div class="bars">${bars(r)}</div>
+  <p class="pctn">${u.pctNote} <a href="../${{ de: 'index.html', en: 'en.html', es: 'es.html', fr: 'fr.html' }[S.lang] || 'index.html'}#faq">${u.how}</a></p>
   ${fav.length || likes.length ? `<h3 class="sub">${u.nowH}</h3>${fav.length ? `<p class="grp">${u.love}</p><div class="chips">${fav.map(x => `<span>${x}</span>`).join('')}</div>` : ''}${likes.length ? `<p class="grp">${u.like}</p><div class="chips lk">${likes.map(x => `<span>${x}</span>`).join('')}</div>` : ''}<p class="ok">${u.nowNote}</p>` : ''}
   ${tryA.length ? `<h3 class="sub">${u.tryH}</h3><div class="chips try">${tryA.map(x => `<span>${x}</span>`).join('')}</div><p class="ok">${u.tryNote}</p>` : ''}
-  <div class="row"><button class="btn coral" id="share">${u.share}</button><button class="btn" id="rec">${u.rec}</button><span class="ok" id="cmsg" aria-live="polite"></span><button class="btn ghost" id="reset">${u.reset}</button></div>
+  <div class="row"><button class="btn coral" id="share">${u.share}</button><button class="btn" id="rec">${u.rec}</button><button class="btn ghost" id="reset">${u.reset}</button></div>
+  <p class="ok" id="cmsg" aria-live="polite"></p>
   ${coffeeBox()}
   <p class="note">${u.note}</p>`;
 }
@@ -164,11 +170,13 @@ function shareUrl() {
 // Kurz und ohne Persönliches: nur die drei stärksten Antreiber
 function summary() {
   const u = T.ui, t = rank(scoreMap()).slice(0, 3), url = shareUrl();
-  return [`${u.myC}: ${t.map((d, i) => `${i + 1}. ${d.n}`).join(' · ')}`, u.formula(t[0], t[1], t[2]), url ? `\n${u.yours} ${url}` : ''].join('\n');
+  return [`${u.myC}: ${t.map((d, i) => `${i + 1}. ${d.n}`).join(' · ')}`, url ? `\n${u.yours} ${url}` : ''].join('\n');
 }
 
 function go(s, push) {
   const prev = S.step; S.step = s;
+  const g = document.querySelector('[data-t=toRes]');
+  if (g?.dataset.sure) { delete g.dataset.sure; g.textContent = T.ui.toRes; document.querySelectorAll('#vals .miss').forEach(l => l.classList.remove('miss')); }
   [0, 1, 2].forEach(i => { $('s' + i).hidden = i !== s; $('t' + i).setAttribute('aria-current', i === s); });
   head(s);
   if (push && s !== prev) history.pushState({ step: s }, '');
@@ -217,7 +225,7 @@ function loadSite() {
 $('acts').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const s = ((S.r[b.id] || 0) + 1) % 3;
-  if (s) S.r[b.id] = s; else delete S.r[b.id];
+  if (s) { S.r[b.id] = s; if (S.off) delete S.off[b.id]; } else { delete S.r[b.id]; (S.off ||= {})[b.id] = 1; }
   b.className = 's' + s; b.setAttribute('aria-pressed', s > 0); b.querySelector('small').textContent = lbl(s);
   refresh();
 });
@@ -226,6 +234,7 @@ $('vals').addEventListener('click', e => {
   const id = b.dataset.v, n = +b.dataset.n;
   if (S.v[id] === n) delete S.v[id]; else S.v[id] = n;
   b.parentNode.querySelectorAll('button').forEach(x => { const on = S.v[id] === +x.dataset.n; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+  if (S.v[id]) b.closest('li').classList.remove('miss');
   refresh();
 });
 $('lang').addEventListener('change', e => {
@@ -236,6 +245,14 @@ $('lang').addEventListener('change', e => {
 document.addEventListener('click', async e => {
   const t = e.target.closest('[data-s],[data-go],button,a#coffeeBtn');
   if (!t) return;
+  if (t.dataset.t === 'toRes' && answered() < V.length && !t.dataset.sure) {
+    const miss = V.filter(v => !S.v[v.id]);
+    t.dataset.sure = 1; t.textContent = T.ui.anyway;
+    miss.forEach(v => $(v.id + '-1').closest('li').classList.add('miss'));
+    $('vc').textContent = T.ui.miss(miss.length);
+    $(miss[0].id + '-1').closest('li').scrollIntoView({ block: 'center', behavior: 'smooth' });
+    return;
+  }
   if (t.dataset.s != null || t.dataset.go != null) {
     go(+(t.dataset.s ?? t.dataset.go), true);
     if (t.dataset.go != null) scrollTo({ top: 0, behavior: 'smooth' });
@@ -265,12 +282,13 @@ document.addEventListener('click', async e => {
 function head(s) {
   const u = T.ui, done = s === 2 && (marked() || answered()), r = done ? rank(scoreMap()) : null;
   const q = k => document.querySelector(`[data-t=${k}]`);
-  q('h1').textContent = done ? u.doneH : u.h1;
+  q('h1').textContent = done ? (answered() === V.length ? u.doneH : u.almostH) : u.h1;
   q('lead').textContent = done ? u.formula(r[0], r[1], r[2]) : u.lead;
   q('compassH').textContent = done ? u.compassDone : u.compassH;
   q('compassP').hidden = done;
   document.body.dataset.step = s;
 }
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 addEventListener('popstate', e => {
   const s = e.state?.step;
   if (s != null && s !== S.step) { go(s); scrollTo({ top: 0 }); }
