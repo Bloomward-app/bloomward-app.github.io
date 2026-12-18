@@ -80,7 +80,7 @@ function renderStatic() {
   if (onSite) {
     const f = $('sitelinks'); f.hidden = false;
     const home = { de: 'index.html', en: 'en.html', es: 'es.html', fr: 'fr.html' }[S.lang] || 'index.html';
-    f.innerHTML = `<a href="../${home}">${T.ui.site}</a><a href="../datenschutz.html">${T.ui.privacy}</a><a href="../impressum.html">${T.ui.imprint}</a>`;
+    f.innerHTML = `<a href="../${home}">${T.ui.site}</a><a href="../datenschutz.html#${S.lang}">${T.ui.privacy}</a><a href="../impressum.html#${S.lang}">${T.ui.imprint}</a>`;
   }
 }
 

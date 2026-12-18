@@ -2,7 +2,7 @@
 @font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(../fonts/figtree-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(../fonts/figtree-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(../fonts/figtree-latin-700-normal.woff2) format('woff2')}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0f1e);--ink:light-dark(#26122d,#f8ecf1);--mut:light-dark(#6d5873,#c3b0c8);--line:light-dark(#ecdfe6,#3a2742);--coral:light-dark(#ff5b4d,#e8503f);--plum:#2b1433;--sun:#ffc83a;--on:#1d0c22}
+:root{color-scheme:light dark;--bg:#fff;--ink:#26122d;--mut:#6d5873;--line:#ecdfe6;--coral:#ff5b4d;--plum:#2b1433;--sun:#ffc83a;--on:#1d0c22;--faq:#fff4f1;--tint:#ffe6e2}@media (prefers-color-scheme:dark){:root{--bg:#1a0f1e;--ink:#f8ecf1;--mut:#c3b0c8;--line:#3a2742;--coral:#e8503f;--faq:#22121f;--tint:#47202a}}@supports (color:light-dark(#000,#fff)){:root{--bg:light-dark(#fff,#1a0f1e);--ink:light-dark(#26122d,#f8ecf1);--mut:light-dark(#6d5873,#c3b0c8);--line:light-dark(#ecdfe6,#3a2742);--coral:light-dark(#ff5b4d,#e8503f);--plum:#2b1433;--sun:#ffc83a;--on:#1d0c22;--faq:light-dark(#fff4f1,#22121f);--tint:light-dark(#ffe6e2,#47202a)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
@@ -48,7 +48,7 @@ h2{font-size:clamp(30px,4vw,44px)}
 .chips svg{flex:none;width:22px;height:22px;margin-top:3px}
 .chips b{display:block;font-weight:700}
 .chips span{display:block;color:#d9c6dd;font-size:15px;line-height:1.5;margin-top:4px}
-.faq{background:light-dark(#fff4f1,#22121f)}
+.faq{background:var(--faq)}
 .faqw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,88px);align-items:start}
 .faqh{position:sticky;top:32px}
 .eyebrow{display:inline-block;margin:0 0 16px;padding:5px 12px;border-radius:999px;background:var(--coral);color:var(--on);font-size:13px;font-weight:700;letter-spacing:.1em}
@@ -57,7 +57,7 @@ h2{font-size:clamp(30px,4vw,44px)}
 #faq details[open]{border-color:transparent;box-shadow:0 14px 34px -20px rgba(43,20,51,.5)}
 #faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-weight:700;font-size:18px;line-height:1.35}
 #faq summary::-webkit-details-marker{display:none}
-#faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:light-dark(#ffe6e2,#47202a);color:var(--coral);font-size:24px;font-weight:400;line-height:1;transition:transform .2s,background .2s,color .2s}
+#faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--coral);font-size:24px;font-weight:400;line-height:1;transition:transform .2s,background .2s,color .2s}
 #faq details[open] summary::after{transform:rotate(45deg);background:var(--coral);color:var(--on)}
 #faq summary:hover::after{background:var(--coral);color:var(--on)}
 #faq details p{margin:-4px 0 22px;color:var(--mut);max-width:62ch}

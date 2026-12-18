@@ -20,7 +20,7 @@
 @font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(fonts/figtree-latin-700-normal.woff2) format('woff2')}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0f1e);--ink:light-dark(#26122d,#f8ecf1);--mut:light-dark(#6d5873,#c3b0c8);--line:light-dark(#ecdfe6,#3a2742);--coral:light-dark(#ff5b4d,#e8503f);--tint:light-dark(#ffe6e2,#47202a);--plum:light-dark(#2b1433,#2c1734);--card:light-dark(#fff,#221427);--sun:#ffc83a;--on:#1d0c22}
+:root{color-scheme:light dark;--bg:#fff;--ink:#26122d;--mut:#6d5873;--line:#ecdfe6;--coral:#ff5b4d;--tint:#ffe6e2;--plum:#2b1433;--card:#fff;--sun:#ffc83a;--on:#1d0c22}@media (prefers-color-scheme:dark){:root{--bg:#1a0f1e;--ink:#f8ecf1;--mut:#c3b0c8;--line:#3a2742;--coral:#e8503f;--tint:#47202a;--plum:#2c1734;--card:#221427}}@supports (color:light-dark(#000,#fff)){:root{--bg:light-dark(#fff,#1a0f1e);--ink:light-dark(#26122d,#f8ecf1);--mut:light-dark(#6d5873,#c3b0c8);--line:light-dark(#ecdfe6,#3a2742);--coral:light-dark(#ff5b4d,#e8503f);--tint:light-dark(#ffe6e2,#47202a);--plum:light-dark(#2b1433,#2c1734);--card:light-dark(#fff,#221427);--sun:#ffc83a;--on:#1d0c22}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{scroll-padding-top:16px;background:var(--bg)}
@@ -120,6 +120,7 @@ h3.sub{font-size:22px;margin:40px 0 12px}
 </div></header>
 
 <main class="band">
+<noscript><p class="intro">Für den Test brauchst du JavaScript. · The test needs JavaScript. · El test necesita JavaScript. · Le test nécessite JavaScript.</p></noscript>
 <div>
 <section id="s0">
 <h2 data-t="actsH">Was gibt dir Energie?</h2>
@@ -153,11 +154,6 @@ h3.sub{font-size:22px;margin:40px 0 12px}
 </main>
 <footer id="sitelinks" class="band" hidden></footer>
 
-<script src="js/vendor/capacitor.js"></script>
-<script src="js/vendor/preferences.js"></script>
-<script src="js/vendor/share.js"></script>
-<script src="js/vendor/local-notifications.js"></script>
-<script src="js/vendor/status-bar.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/app.js"></script>
 </body>

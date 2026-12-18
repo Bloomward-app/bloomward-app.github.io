@@ -12,12 +12,12 @@ const T = {
     privH: 'Deine Antworten gehören dir', privP: 'Alles, was du eingibst, bleibt auf deinem Gerät. Deine Antworten sehe ich nie.',
     privL: ['Kein Konto', 'Keine Werbung', 'Kein Tracking, keine Cookies', 'Kostenlos'],
     privC: 'Keine Cookies',
-    coffeeH: 'Hat dir Bloomward geholfen?', coffeeP: 'Die App ist kostenlos und bleibt es. Wenn sie dir etwas gebracht hat, kannst du mir einen Kaffee spendieren.', coffeeBtn: 'Kaffee spendieren',
+    coffeeH: 'Hat dir Bloomward geholfen?', coffeeP: 'Bloomward ist kostenlos und bleibt es. Wenn es dir etwas gebracht hat, kannst du mir einen Kaffee spendieren.', coffeeBtn: 'Kaffee spendieren',
     privacy: 'Datenschutz', imprint: 'Impressum', contact: 'Kontakt', home: 'Startseite',
     note: 'Bloomward ist ein Werkzeug zur Selbstreflexion, kein psychologischer Test.',
     faqH: "Häufige Fragen",
     faqP: "Kurze Antworten auf das, was die meisten wissen wollen, bevor sie loslegen.",
-    faq: [["Was ist Bloomward?", "Ein kostenloser Selbsttest, der dir zeigt, welche inneren Antreiber dich motivieren und welche Tätigkeiten dich erfüllen. Du markierst 40 Tätigkeiten, bewertest 20 kurze Aussagen und bekommst deine drei stärksten Antreiber mit konkreten Ideen."], ["Wie lange dauert der Test?", "Etwa zehn Minuten. Du kannst jederzeit aufhören – deine Antworten bleiben in deinem Browser, bis du sie löschst."], ["Was kostet der Test und brauche ich ein Konto?", "Nichts. Bloomward ist kostenlos, ohne Anmeldung und ohne Werbung."], ["Was passiert mit meinen Antworten?", "Sie bleiben auf deinem Gerät. Es gibt kein Konto, und deine Antworten werden an keinen Server geschickt. Mit „Neu beginnen“ löschst du alles."], ["Welche Antreiber gibt es?", "Zehn: {D}. Jeder Mensch hat eine eigene Mischung."], ["Ist das ein psychologischer Test?", "Nein. Bloomward ist ein Werkzeug zur Selbstreflexion und ersetzt keine Beratung oder Therapie. Er soll dir Anstöße geben, worauf du im Alltag mehr Zeit verwenden möchtest."]],
+    faq: [["Was ist Bloomward?", "Ein kostenloser Selbsttest, der dir zeigt, welche inneren Antreiber dich motivieren und welche Tätigkeiten dich erfüllen. Du markierst 40 Tätigkeiten, bewertest 20 kurze Aussagen und bekommst deine drei stärksten Antreiber mit konkreten Ideen."], ["Wie lange dauert der Test?", "Etwa zehn Minuten. Du kannst jederzeit aufhören – deine Antworten bleiben in deinem Browser, bis du sie löschst."], ["Was kostet der Test und brauche ich ein Konto?", "Nichts. Bloomward ist kostenlos, ohne Anmeldung und ohne Werbung."], ["Was passiert mit meinen Antworten?", "Sie bleiben auf deinem Gerät. Es gibt kein Konto, und deine Antworten werden an keinen Server geschickt. Mit „Neu beginnen“ löschst du deine Antworten."], ["Welche Antreiber gibt es?", "Zehn: {D}. Jeder Mensch hat eine eigene Mischung."], ["Ist das ein psychologischer Test?", "Nein. Bloomward ist ein Werkzeug zur Selbstreflexion und ersetzt keine Beratung oder Therapie. Es soll dir Anstöße geben, worauf du im Alltag mehr Zeit verwenden möchtest."]],
     hint: "Diese Seite gibt es auch auf Deutsch →",
     altHero: "Bloomward auf dem Handy: der Kompass mit deinen Antreibern", altShot: "Bildschirmfoto",
     desc: 'Finde in zehn Minuten heraus, welche Tätigkeiten dich erfüllen und was dich antreibt. Kostenlos, ohne Anmeldung, privat.'
@@ -33,12 +33,12 @@ const T = {
     privH: 'Your answers belong to you', privP: 'Everything you enter stays on your device. I never see your answers.',
     privL: ['No account', 'No ads', 'No tracking, no cookies', 'Free'],
     privC: 'No cookies',
-    coffeeH: 'Did Bloomward help you?', coffeeP: 'The app is free and will stay free. If it gave you something, you can buy me a coffee.', coffeeBtn: 'Buy me a coffee',
+    coffeeH: 'Did Bloomward help you?', coffeeP: 'Bloomward is free and will stay free. If it gave you something, you can buy me a coffee.', coffeeBtn: 'Buy me a coffee',
     privacy: 'Privacy', imprint: 'Legal notice', contact: 'Contact', home: 'Home',
     note: 'Bloomward is a tool for self-reflection, not a psychological test.',
     faqH: "Frequently asked questions",
     faqP: "Short answers to what most people want to know before they start.",
-    faq: [["What is Bloomward?", "A free self-reflection test that shows you which inner drivers motivate you and which activities fulfil you. You mark 40 activities, rate 20 short statements and get your three strongest drivers with concrete ideas."], ["How long does the test take?", "About ten minutes. You can stop at any time – your answers stay in your browser until you delete them."], ["Does it cost anything, and do I need an account?", "No. Bloomward is free, with no sign-up and no ads."], ["What happens to my answers?", "They stay on your device. There is no account, and your answers are never sent to a server. “Start over” deletes everything."], ["Which drivers are there?", "Ten: {D}. Everyone has their own mix."], ["Is this a psychological test?", "No. Bloomward is a tool for self-reflection and does not replace counselling or therapy. It gives you ideas about what you might want to spend more of your time on."]],
+    faq: [["What is Bloomward?", "A free self-reflection test that shows you which inner drivers motivate you and which activities fulfil you. You mark 40 activities, rate 20 short statements and get your three strongest drivers with concrete ideas."], ["How long does the test take?", "About ten minutes. You can stop at any time – your answers stay in your browser until you delete them."], ["Does it cost anything, and do I need an account?", "No. Bloomward is free, with no sign-up and no ads."], ["What happens to my answers?", "They stay on your device. There is no account, and your answers are never sent to a server. “Start over” deletes your answers."], ["Which drivers are there?", "Ten: {D}. Everyone has their own mix."], ["Is this a psychological test?", "No. Bloomward is a tool for self-reflection and does not replace counselling or therapy. It gives you ideas about what you might want to spend more of your time on."]],
     hint: "This page is also available in English →",
     altHero: "Bloomward on a phone: the compass with your drivers", altShot: "Screenshot",
     desc: 'Find out in ten minutes which activities fulfil you and what drives you. Free, no sign-up, private.'
@@ -49,17 +49,17 @@ const T = {
     heroP: 'Bloomward te muestra en diez minutos qué actividades te llenan y qué da sentido a tu vida. Gratis, sin registro y totalmente privado.',
     ctaWeb: 'Empezar el test en el navegador', ctaStore: 'Descargar en el App Store', soon: 'Pronto también para iPhone',
     howH: 'Cómo funciona', howP: 'Tres pasos, unos diez minutos y, al final, una brújula que es solo tuya.',
-    steps: [['Marca actividades', 'Toca lo que te da energía, desde hacer música hasta caminar.'], ['Evalúa tus valores', 'Responde a 20 frases breves con la intuición.'], ['Mira tu brújula', 'Tus tres motores más fuertes, con ideas y un pequeño paso para esta semana.']],
+    steps: [['Marca actividades', 'Toca lo que te da energía, desde hacer música hasta caminar.'], ['Evalúa tus valores', 'Valora 20 frases breves dejándote llevar por la intuición.'], ['Mira tu brújula', 'Tus tres motores más fuertes, con ideas y un pequeño paso para esta semana.']],
     drvH: 'Diez motores, una brújula', drvP: 'Cada persona tiene su propia mezcla. ¿Cuál es la tuya?',
     privH: 'Tus respuestas son tuyas', privP: 'Todo lo que introduces se queda en tu dispositivo. Nunca veo tus respuestas.',
     privL: ['Sin cuenta', 'Sin anuncios', 'Sin seguimiento ni cookies', 'Gratis'],
     privC: 'Sin cookies',
-    coffeeH: '¿Te ha ayudado Bloomward?', coffeeP: 'La app es gratuita y lo seguirá siendo. Si te ha aportado algo, puedes invitarme a un café.', coffeeBtn: 'Invítame a un café',
+    coffeeH: '¿Te ha ayudado Bloomward?', coffeeP: 'Bloomward es gratis y lo seguirá siendo. Si te ha aportado algo, puedes invitarme a un café.', coffeeBtn: 'Invítame a un café',
     privacy: 'Privacidad', imprint: 'Aviso legal', contact: 'Contacto', home: 'Inicio',
     note: 'Bloomward es una herramienta de autorreflexión, no un test psicológico.',
     faqH: "Preguntas frecuentes",
     faqP: "Respuestas breves a lo que la mayoría quiere saber antes de empezar.",
-    faq: [["¿Qué es Bloomward?", "Un test gratuito de autorreflexión que te muestra qué motores internos te impulsan y qué actividades te llenan. Marcas 40 actividades, valoras 20 frases breves y recibes tus tres motores más fuertes con ideas concretas."], ["¿Cuánto dura el test?", "Unos diez minutos. Puedes parar cuando quieras: tus respuestas se quedan en tu navegador hasta que las borres."], ["¿Cuesta algo? ¿Necesito una cuenta?", "No. Bloomward es gratis, sin registro y sin anuncios."], ["¿Qué pasa con mis respuestas?", "Se quedan en tu dispositivo. No hay cuenta y tus respuestas no se envían a ningún servidor. Con «Empezar de nuevo» lo borras todo."], ["¿Qué motores hay?", "Diez: {D}. Cada persona tiene su propia mezcla."], ["¿Es un test psicológico?", "No. Bloomward es una herramienta de autorreflexión y no sustituye el asesoramiento ni la terapia. Te da ideas sobre a qué te gustaría dedicar más tiempo."]],
+    faq: [["¿Qué es Bloomward?", "Un test gratuito de autorreflexión que te muestra qué motores internos te impulsan y qué actividades te llenan. Marcas 40 actividades, valoras 20 frases breves y recibes tus tres motores más fuertes con ideas concretas."], ["¿Cuánto dura el test?", "Unos diez minutos. Puedes parar cuando quieras: tus respuestas se quedan en tu navegador hasta que las borres."], ["¿Cuesta algo? ¿Necesito una cuenta?", "No. Bloomward es gratis, sin registro y sin anuncios."], ["¿Qué pasa con mis respuestas?", "Se quedan en tu dispositivo. No hay cuenta y tus respuestas no se envían a ningún servidor. Con «Empezar de nuevo» borras tus respuestas."], ["¿Qué motores hay?", "Diez: {D}. Cada persona tiene su propia mezcla."], ["¿Es un test psicológico?", "No. Bloomward es una herramienta de autorreflexión y no sustituye el asesoramiento ni la terapia. Te da ideas sobre a qué te gustaría dedicar más tiempo."]],
     hint: "Esta página también está en español →",
     altHero: "Bloomward en el móvil: la brújula con tus motores", altShot: "Captura de pantalla",
     desc: 'Descubre en diez minutos qué actividades te llenan y qué te mueve. Gratis, sin registro, privado.'
@@ -70,17 +70,17 @@ const T = {
     heroP: 'Bloomward te montre en dix minutes quelles activités te nourrissent et ce qui donne du sens à ta vie. Gratuit, sans inscription, en toute confidentialité.',
     ctaWeb: 'Commencer le test dans le navigateur', ctaStore: 'Télécharger dans l’App Store', soon: 'Bientôt aussi sur iPhone',
     howH: 'Comment ça marche', howP: 'Trois étapes, environ dix minutes – et à la fin, une boussole qui t’appartient.',
-    steps: [['Coche des activités', 'Touche ce qui te donne de l’énergie – de la musique à la randonnée.'], ['Évalue tes valeurs', 'Réponds à 20 phrases courtes en suivant ton instinct.'], ['Découvre ta boussole', 'Tes trois moteurs les plus forts, avec des idées et un petit pas pour cette semaine.']],
+    steps: [['Coche des activités', 'Touche ce qui te donne de l’énergie – de la musique à la randonnée.'], ['Évalue tes valeurs', 'Évalue 20 phrases courtes en suivant ton instinct.'], ['Découvre ta boussole', 'Tes trois moteurs les plus forts, avec des idées et un petit pas pour cette semaine.']],
     drvH: 'Dix moteurs, une boussole', drvP: 'Chacun a son propre mélange. Quel est le tien\u00a0?',
     privH: 'Tes réponses t’appartiennent', privP: 'Tout ce que tu saisis reste sur ton appareil. Je ne vois jamais tes réponses.',
     privL: ['Pas de compte', 'Pas de pub', 'Pas de suivi, pas de cookies', 'Gratuit'],
     privC: 'Pas de cookies',
-    coffeeH: 'Bloomward t’a aidé\u00a0?', coffeeP: 'L’app est gratuite et le restera. Si elle t’a été utile, tu peux m’offrir un café.', coffeeBtn: 'Offre-moi un café',
+    coffeeH: 'Bloomward t’a aidé\u00a0?', coffeeP: 'Bloomward est gratuit et le restera. S’il t’a été utile, tu peux m’offrir un café.', coffeeBtn: 'Offre-moi un café',
     privacy: 'Confidentialité', imprint: 'Mentions légales', contact: 'Contact', home: 'Accueil',
     note: 'Bloomward est un outil de réflexion personnelle, pas un test psychologique.',
     faqH: "Questions fréquentes",
     faqP: "Des réponses courtes à ce que la plupart des gens veulent savoir avant de commencer.",
-    faq: [["Qu’est-ce que Bloomward ?", "Un test gratuit de réflexion personnelle qui te montre quels moteurs intérieurs te motivent et quelles activités te nourrissent. Tu coches 40 activités, tu évalues 20 phrases courtes et tu obtiens tes trois moteurs les plus forts avec des idées concrètes."], ["Combien de temps dure le test ?", "Environ dix minutes. Tu peux t’arrêter à tout moment : tes réponses restent dans ton navigateur jusqu’à ce que tu les effaces."], ["Est-ce payant ? Faut-il un compte ?", "Non. Bloomward est gratuit, sans inscription et sans publicité."], ["Que deviennent mes réponses ?", "Elles restent sur ton appareil. Il n’y a pas de compte et tes réponses ne sont envoyées à aucun serveur. « Recommencer » efface tout."], ["Quels sont les moteurs ?", "Dix : {D}. Chacun a son propre mélange."], ["Est-ce un test psychologique ?", "Non. Bloomward est un outil de réflexion personnelle et ne remplace ni un accompagnement ni une thérapie. Il te donne des pistes sur ce à quoi tu aimerais consacrer plus de temps."]],
+    faq: [["Qu’est-ce que Bloomward ?", "Un test gratuit de réflexion personnelle qui te montre quels moteurs intérieurs te motivent et quelles activités te nourrissent. Tu coches 40 activités, tu évalues 20 phrases courtes et tu obtiens tes trois moteurs les plus forts avec des idées concrètes."], ["Combien de temps dure le test ?", "Environ dix minutes. Tu peux t’arrêter à tout moment : tes réponses restent dans ton navigateur jusqu’à ce que tu les effaces."], ["Est-ce payant ? Faut-il un compte ?", "Non. Bloomward est gratuit, sans inscription et sans publicité."], ["Que deviennent mes réponses ?", "Elles restent sur ton appareil. Il n’y a pas de compte et tes réponses ne sont envoyées à aucun serveur. « Recommencer » efface tes réponses."], ["Quels sont les moteurs ?", "Dix : {D}. Chacun a son propre mélange."], ["Est-ce un test psychologique ?", "Non. Bloomward est un outil de réflexion personnelle et ne remplace ni un accompagnement ni une thérapie. Il te donne des pistes sur ce à quoi tu aimerais consacrer plus de temps."]],
     hint: "Cette page existe aussi en français →",
     altHero: "Bloomward sur téléphone : la boussole avec tes moteurs", altShot: "Capture d’écran",
     desc: 'Découvre en dix minutes quelles activités te nourrissent et ce qui te fait avancer. Gratuit, sans inscription, privé.'
@@ -137,6 +137,7 @@ function render(lang) {
   $('#lang').innerHTML = LANGS.map(l => `<option value="${l}"${l === lang ? ' selected' : ''}>${({ de: 'Deutsch', en: 'English', es: 'Español', fr: 'Français' })[l]}</option>`).join('');
   $$('.brand i').forEach(e => { e.outerHTML = mark(); });
   $$('.brand, a[data-s=home]').forEach(a => { a.href = HOME[lang]; });
+  $$('a[data-s=privacy], a[data-s=imprint]').forEach(a => { a.href = `${a.getAttribute('href').split('#')[0]}#${lang}`; });
   $$('[data-mail]').forEach(e => { e.innerHTML = mail(); });
   const page = document.body.dataset.page;
 
@@ -164,9 +165,8 @@ function render(lang) {
   }
 }
 
-// Anonyme Besucherzählung (GoatCounter, ohne Cookies) – nur wenn in config.js eingetragen
-// Anonyme Besucherzählung bei GoatCounter: nur eine einfache Anfrage, kein fremdes Skript,
-// es wird nichts auf dem Gerät gespeichert oder ausgelesen.
+// Anonyme Besucherzählung bei GoatCounter (nur wenn in config.js eingetragen): eine einfache Anfrage,
+// kein fremdes Skript, kein Cookie; auf dem Gerät wird nichts gespeichert.
 function count(path, title, event) {
   const code = counterCode();
   if (!code) return;
@@ -181,7 +181,9 @@ function loadCounter() {
   count(c ? new URL(c.href).pathname : location.pathname, document.title);
 }
 
-let lang = PAGE_LANG || pickLang(), leaving = false;
+// Rechtsseiten: Sprache der Seite übernehmen, von der man kommt (#de, #en …)
+const HASH = location.hash.slice(1);
+let lang = PAGE_LANG || (T[HASH] ? HASH : '') || pickLang(), leaving = false;
 if (PAGE_LANG) {
   // Wer schon einmal eine Sprache gewählt hat, landet direkt auf seiner Sprachseite.
   // Sonst nur ein Hinweis – keine automatische Weiterleitung, damit Suchmaschinen jede Sprachseite sehen.
@@ -194,7 +196,7 @@ $('#lang').addEventListener('change', e => {
   lang = e.target.value;
   try { localStorage.setItem(KEY, lang); } catch (err) {}
   if (PAGE_LANG) location.href = HOME[lang];
-  else render(lang);
+  else { history.replaceState(null, '', `#${lang}`); render(lang); }
 });
 $('#langHint')?.addEventListener('click', () => { try { localStorage.setItem(KEY, $('#langHint').lang); } catch (err) {} });
 
