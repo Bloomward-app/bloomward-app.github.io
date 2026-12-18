@@ -84,7 +84,7 @@ function renderStatic() {
   }
 }
 
-const lbl = s => [T.ui.tap, T.ui.like, T.ui.love][s];
+const lbl = s => ['', T.ui.like, T.ui.love][s];
 function renderActs() {
   $('acts').innerHTML = A.map(a => { const s = S.r[a.id] || 0; return `<button id="${a.id}" class="s${s}" aria-pressed="${s > 0}"><span>${T.acts[a.i]}</span><small>${lbl(s)}</small></button>`; }).join('');
 }
@@ -93,7 +93,7 @@ function renderVals() {
 }
 
 function drawCompass() {
-  const svg = $('cmp'), W2 = svg.clientWidth || 320, c = W2 / 2, R = Math.max(40, c - 92), r0 = 14;
+  const svg = $('cmp'), W2 = svg.clientWidth || 320, c = W2 / 2, mini = W2 < 120, R = mini ? c - 2 : Math.max(40, c - 92), r0 = mini ? 5 : 14;
   const sc = scoreMap(), r = rank(sc), any = r[0].sc > 0;
   const rel = Object.fromEntries(r.map(d => [d.k, d.rel]));
   const top = new Set(r.slice(0, 3).filter(d => d.sc > 0).map(d => d.k));
@@ -105,6 +105,7 @@ function drawCompass() {
     const [x0, y0] = p(a, r0 * .4), [x1, y1] = p(a - hw, len * .55), [x2, y2] = p(a, len), [x3, y3] = p(a + hw, len * .55);
     g += `<line x1="${p(a, r0)[0]}" y1="${p(a, r0)[1]}" x2="${p(a, R)[0]}" y2="${p(a, R)[1]}" stroke="rgba(255,255,255,.08)"/>`;
     g += `<path d="M${x0},${y0} Q${x1},${y1} ${x2},${y2} Q${x3},${y3} ${x0},${y0}Z" fill="${hi ? '#ffc83a' : '#ff5b4d'}" opacity="${hi ? 1 : .85}"/>`;
+    if (mini) return;
     const [lx, ly] = p(a, R + 12), cs = Math.cos(a), anc = Math.abs(cs) < .25 ? 'middle' : cs > 0 ? 'start' : 'end', dy = Math.sin(a) > .5 ? 12 : Math.sin(a) < -.5 ? -2 : 5;
     g += `<text x="${lx}" y="${ly + dy}" text-anchor="${anc}" font-size="13" font-family="Figtree,system-ui,sans-serif" font-weight="${hi ? 700 : 400}" fill="${hi ? '#ffc83a' : '#e9d9ec'}">${T.drivers[k].s}</text>`;
   });
@@ -132,35 +133,37 @@ function renderRes() {
   const likes = A.filter(x => S.r[x.id] === 1).map(x => T.acts[x.i]);
   const tryA = A.filter(x => !S.r[x.id]).map(x => ({ t: T.acts[x.i], f: t3.reduce((s, d, i) => s + (x.w[d.k] || 0) * (3 - i), 0) })).filter(x => x.f > 0).sort((x, y) => y.f - x.f).slice(0, 6).map(x => x.t);
   $('res').innerHTML = `
-  <p class="formula">${u.formula(a, b, c)}</p>
-  ${m < 8 || n < 10 ? `<p class="hint">${u.thin(V.length)}</p>` : ''}
+  ${n < V.length ? `<div class="hint"><p>${u.partial(n, V.length)}</p><button class="btn ghost" data-go="1">${u.goOn}</button></div>` : m < 8 ? `<p class="hint">${u.thin(V.length)}</p>` : ''}
   <div class="top">${t3.map((d, i) => `<article><div class="medal">${i + 1}</div><h3>${d.n}</h3><p>${d.d}</p>
     <div class="det"><div><b>${u.bloom}</b><ul>${d.id.map(x => `<li>${x}</li>`).join('')}</ul></div>
     <div><b>${u.watch}</b>${d.sh}</div>
     <div><b>${u.step}</b>${d.st}</div></div></article>`).join('')}</div>
   <h3 class="sub">${u.allH}</h3>
   <div class="bars">${bars(r)}</div>
-  ${fav.length || likes.length ? `<h3 class="sub">${u.nowH}</h3><div class="chips">${fav.concat(likes).map(x => `<span>${x}</span>`).join('')}</div><p class="ok">${u.nowNote}</p>` : ''}
+  ${fav.length || likes.length ? `<h3 class="sub">${u.nowH}</h3>${fav.length ? `<p class="grp">${u.love}</p><div class="chips">${fav.map(x => `<span>${x}</span>`).join('')}</div>` : ''}${likes.length ? `<p class="grp">${u.like}</p><div class="chips lk">${likes.map(x => `<span>${x}</span>`).join('')}</div>` : ''}<p class="ok">${u.nowNote}</p>` : ''}
   ${tryA.length ? `<h3 class="sub">${u.tryH}</h3><div class="chips try">${tryA.map(x => `<span>${x}</span>`).join('')}</div><p class="ok">${u.tryNote}</p>` : ''}
+  <div class="row"><button class="btn coral" id="share">${u.share}</button><button class="btn" id="rec">${u.rec}</button><span class="ok" id="cmsg" aria-live="polite"></span><button class="btn ghost" id="reset">${u.reset}</button></div>
   ${coffeeBox()}
-  <div class="row"><button class="btn coral" id="share">${u.share}</button><span class="ok" id="cmsg" aria-live="polite"></span><button class="btn ghost" id="reset">${u.reset}</button></div>
   <p class="note">${u.note}</p>`;
 }
 const bars = r => r.map((d, i) => `<div class="bar${i < 3 ? ' hi' : ''}"><span>${d.s}</span><div><i style="width:${Math.round(Math.max(2, d.rel * 100))}%"></i></div></div>`).join('');
 
+// Link zur Startseite in der gewählten Sprache
+function shareUrl() {
+  const home = { de: '', en: 'en.html', es: 'es.html', fr: 'fr.html' }[S.lang] || '';
+  return onSite ? new URL(`../${home}`, location.href).href : '';
+}
+// Kurz und ohne Persönliches: nur die drei stärksten Antreiber
 function summary() {
-  const u = T.ui, r = rank(scoreMap()), t = r.slice(0, 3);
-  const fav = A.filter(x => S.r[x.id] === 2).map(x => T.acts[x.i]);
-  return [u.appName, '', u.formula(t[0], t[1], t[2]), '',
-    ...t.map((d, i) => `${i + 1}. ${d.n}\n${d.d}\n${u.step}: ${d.st}\n`),
-    `${u.order}: ${r.map(d => d.s).join(' › ')}`,
-    fav.length ? `\n${u.love}: ${fav.join(', ')}` : '',
-    onSite ? `\n${new URL('../', location.href).href}` : ''].join('\n');
+  const u = T.ui, t = rank(scoreMap()).slice(0, 3), url = shareUrl();
+  return [`${u.myC}: ${t.map((d, i) => `${i + 1}. ${d.n}`).join(' · ')}`, u.formula(t[0], t[1], t[2]), url ? `\n${u.yours} ${url}` : ''].join('\n');
 }
 
-function go(s) {
-  S.step = s;
+function go(s, push) {
+  const prev = S.step; S.step = s;
   [0, 1, 2].forEach(i => { $('s' + i).hidden = i !== s; $('t' + i).setAttribute('aria-current', i === s); });
+  head(s);
+  if (push && s !== prev) history.pushState({ step: s }, '');
   if (s === 2) { renderRes(); if (marked() || answered()) countOnce('ergebnis-angezeigt', 'Ergebnis angezeigt'); }
   save();
 }
@@ -226,13 +229,13 @@ document.addEventListener('click', async e => {
   const t = e.target.closest('[data-s],[data-go],button,a#coffeeBtn');
   if (!t) return;
   if (t.dataset.s != null || t.dataset.go != null) {
-    go(+(t.dataset.s ?? t.dataset.go));
+    go(+(t.dataset.s ?? t.dataset.go), true);
     if (t.dataset.go != null) scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
   if (t.id === 'coffeeBtn') { count('kaffee-geklickt', 'Kaffee geklickt'); return; }
-  if (t.id === 'share') {
-    const text = summary(), msg = $('cmsg');
+  if (t.id === 'share' || t.id === 'rec') {
+    const text = t.id === 'rec' ? `${T.ui.recText} ${shareUrl()}` : summary(), msg = $('cmsg');
     try {
       if (native && ShareP) await ShareP.share({ title: T.ui.appName, text });
       else if (navigator.share) await navigator.share({ title: T.ui.appName, text });
@@ -244,9 +247,25 @@ document.addEventListener('click', async e => {
     return;
   }
   if (t.id === 'reset') {
-    if (t.dataset.sure) { const keep = { lang: S.lang }; S = { ...fresh(), ...keep }; renderAll(); go(0); }
+    if (t.dataset.sure) { const keep = { lang: S.lang }; S = { ...fresh(), ...keep }; renderAll(); go(0); history.replaceState({ step: 0 }, ''); scrollTo({ top: 0 }); }
     else { t.dataset.sure = 1; t.textContent = T.ui.resetSure; }
   }
+});
+
+
+// Kopfbereich: im Ergebnis „Fertig!“ + Kernsatz statt Einleitung
+function head(s) {
+  const u = T.ui, done = s === 2 && (marked() || answered()), r = done ? rank(scoreMap()) : null;
+  const q = k => document.querySelector(`[data-t=${k}]`);
+  q('h1').textContent = done ? u.doneH : u.h1;
+  q('lead').textContent = done ? u.formula(r[0], r[1], r[2]) : u.lead;
+  q('compassH').textContent = done ? u.compassDone : u.compassH;
+  q('compassP').hidden = done;
+  document.body.dataset.step = s;
+}
+addEventListener('popstate', e => {
+  const s = e.state?.step;
+  if (s != null && s !== S.step) { go(s); scrollTo({ top: 0 }); }
 });
 
 // ---------- Start ----------
@@ -263,6 +282,7 @@ async function boot(d) {
   if (S.step > 2) S.step = 2;
   S.lang = pickLang();
   renderAll();
+  history.replaceState({ step: S.step }, '');
   loadSite();
   const ro = new ResizeObserver(drawCompass); ro.observe($('cmp'));
   if (native) { SB?.setStyle({ style: 'LIGHT' }).catch(() => {}); }
