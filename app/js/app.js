@@ -14,7 +14,6 @@ const Cap = window.capacitorExports?.Capacitor;
 const native = !!Cap?.isNativePlatform?.();
 const Pref = window.capacitorPreferences?.Preferences;
 const ShareP = window.capacitorShare?.Share;
-const LN = window.capacitorLocalNotifications?.LocalNotifications;
 const SB = window.capacitorStatusBar?.StatusBar;
 
 const KEY = 'lebenskompass-v1', OLD_HKEY = 'lebenskompass-history';
@@ -31,7 +30,7 @@ const Store = {
 };
 
 // ---------- Zustand ----------
-const fresh = () => ({ r: {}, v: {}, step: 0, lang: null, j: ['', '', ''], rem: { on: false, day: 1, time: '18:00' } });
+const fresh = () => ({ r: {}, v: {}, step: 0, lang: null });
 let S = fresh(), T = I18N.de;
 // Läuft die Web-Version auf der Website (nicht in der iPhone-App)?
 const onSite = !native && /\/app\/(index\.html)?$/.test(location.pathname);
@@ -125,11 +124,6 @@ function counts() {
   $('c1').textContent = n ? `(${n}/${V.length})` : '';
 }
 
-function weekdays() {
-  // Montag zuerst; Wert = JS-Wochentag (0 = Sonntag)
-  const f = new Intl.DateTimeFormat(S.lang, { weekday: 'long' });
-  return [1, 2, 3, 4, 5, 6, 0].map(d => [d, f.format(new Date(2024, 0, 7 + d))]);
-}
 
 function renderRes() {
   const u = T.ui, m = marked(), n = answered();
@@ -138,7 +132,6 @@ function renderRes() {
   const fav = A.filter(x => S.r[x.id] === 2).map(x => T.acts[x.i]);
   const likes = A.filter(x => S.r[x.id] === 1).map(x => T.acts[x.i]);
   const tryA = A.filter(x => !S.r[x.id]).map(x => ({ t: T.acts[x.i], f: t3.reduce((s, d, i) => s + (x.w[d.k] || 0) * (3 - i), 0) })).filter(x => x.f > 0).sort((x, y) => y.f - x.f).slice(0, 6).map(x => x.t);
-  const qs = u.q(a.s, b.s);
   $('res').innerHTML = `
   <p class="formula">${u.formula(a, b, c)}</p>
   ${m < 8 || n < 10 ? `<p class="hint">${u.thin(V.length)}</p>` : ''}
@@ -151,15 +144,6 @@ function renderRes() {
   ${coffeeBox()}
   ${fav.length || likes.length ? `<h3 class="sub">${u.nowH}</h3><div class="chips">${fav.concat(likes).map(x => `<span>${x}</span>`).join('')}</div><p class="ok">${u.nowNote}</p>` : ''}
   ${tryA.length ? `<h3 class="sub">${u.tryH}</h3><div class="chips try">${tryA.map(x => `<span>${x}</span>`).join('')}</div><p class="ok">${u.tryNote}</p>` : ''}
-  <h3 class="sub">${u.qH}</h3>
-  <div class="qs">${qs.map((q, i) => `<label for="j${i}">${q}<textarea id="j${i}" data-j="${i}" placeholder="${esc(u.jph)}">${esc(S.j[i] || '')}</textarea></label>`).join('')}</div>
-  <div class="rem"><h3>${u.remH}</h3><p>${u.remP}</p>
-    <div class="row">
-      <label for="rday">${u.remDay}<select id="rday">${weekdays().map(([d, nm]) => `<option value="${d}"${d === S.rem.day ? ' selected' : ''}>${nm}</option>`).join('')}</select></label>
-      <label for="rtime">${u.remTime}<input id="rtime" type="time" value="${esc(S.rem.time)}"></label>
-      <button class="btn${S.rem.on ? ' ghost' : ''}" id="rbtn">${S.rem.on ? u.remOff : u.remOn}</button>
-    </div>
-    <p class="ok" id="rmsg" aria-live="polite">${S.rem.on ? u.remActive : native ? '' : u.remWeb}</p></div>
   <div class="row"><button class="btn coral" id="share">${u.share}</button><span class="ok" id="cmsg" aria-live="polite"></span><button class="btn ghost" id="reset">${u.reset}</button></div>
   <p class="note">${u.note}</p>`;
 }
@@ -214,27 +198,6 @@ function loadSite() {
   document.head.appendChild(s);
 }
 
-// ---------- Erinnerung (nur in der App) ----------
-async function schedule() {
-  if (!native || !LN) return;
-  try {
-    await LN.cancel({ notifications: [{ id: 1 }] });
-    if (!S.rem.on) return;
-    const [h, m] = S.rem.time.split(':').map(Number), top = rank(scoreMap())[0];
-    await LN.schedule({ notifications: [{ id: 1, title: T.ui.notifTitle, body: top.sc > 0 ? top.st : T.ui.remP, schedule: { on: { weekday: S.rem.day + 1, hour: h || 0, minute: m || 0 }, allowWhileIdle: true } }] });
-  } catch (e) {}
-}
-async function toggleRem() {
-  const msg = $('rmsg');
-  if (!native || !LN) { msg.textContent = T.ui.remWeb; return; }
-  if (!S.rem.on) {
-    let p = await LN.checkPermissions().catch(() => ({}));
-    if (p.display !== 'granted') p = await LN.requestPermissions().catch(() => ({}));
-    if (p.display !== 'granted') { msg.textContent = T.ui.remDenied; return; }
-  }
-  S.rem.on = !S.rem.on; save(); await schedule(); renderRes();
-}
-
 // ---------- Ereignisse ----------
 $('acts').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -250,15 +213,7 @@ $('vals').addEventListener('click', e => {
   b.parentNode.querySelectorAll('button').forEach(x => { const on = S.v[id] === +x.dataset.n; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
   refresh();
 });
-$('lang').addEventListener('change', e => { S.lang = e.target.value; renderAll(); if (S.rem.on) schedule(); });
-document.addEventListener('input', e => {
-  const t = e.target;
-  if (t.dataset.j != null) { S.j[+t.dataset.j] = t.value; save(); }
-});
-document.addEventListener('change', e => {
-  if (e.target.id === 'rday') { S.rem.day = +e.target.value; save(); schedule(); }
-  if (e.target.id === 'rtime' && e.target.value) { S.rem.time = e.target.value; save(); schedule(); }
-});
+$('lang').addEventListener('change', e => { S.lang = e.target.value; renderAll(); });
 document.addEventListener('click', async e => {
   const t = e.target.closest('[data-s],[data-go],button,a#coffeeBtn');
   if (!t) return;
@@ -268,7 +223,6 @@ document.addEventListener('click', async e => {
     return;
   }
   if (t.id === 'coffeeBtn') { count('kaffee-geklickt', 'Kaffee geklickt'); return; }
-  if (t.id === 'rbtn') return toggleRem();
   if (t.id === 'share') {
     const text = summary(), msg = $('cmsg');
     try {
@@ -282,7 +236,7 @@ document.addEventListener('click', async e => {
     return;
   }
   if (t.id === 'reset') {
-    if (t.dataset.sure) { const keep = { lang: S.lang, rem: S.rem }; S = { ...fresh(), ...keep }; renderAll(); go(0); }
+    if (t.dataset.sure) { const keep = { lang: S.lang }; S = { ...fresh(), ...keep }; renderAll(); go(0); }
     else { t.dataset.sure = 1; t.textContent = T.ui.resetSure; }
   }
 });
@@ -294,12 +248,13 @@ async function boot(d) {
     try { const x = JSON.parse(await Store.get(KEY)); if (x && x.r) S = { ...fresh(), ...x }; } catch (e) {}
   }
   Store.del(OLD_HKEY); // früherer Verlauf wird nicht mehr gespeichert
+  delete S.j; delete S.rem; // Notizen und Erinnerung gibt es nur in der iPhone-App
   if (S.step > 2) S.step = 2;
   S.lang = pickLang();
   renderAll();
   loadSite();
   const ro = new ResizeObserver(drawCompass); ro.observe($('cmp'));
-  if (native) { SB?.setStyle({ style: 'LIGHT' }).catch(() => {}); if (S.rem.on) schedule(); }
+  if (native) { SB?.setStyle({ style: 'LIGHT' }).catch(() => {}); }
 }
 boot({});
 }
