@@ -11,6 +11,7 @@ const T = {
     drvH: 'Zehn Antreiber, ein Kompass', drvP: 'Jeder Mensch hat eine eigene Mischung. Welche ist deine?',
     privH: 'Deine Antworten gehören dir', privP: 'Alles, was du eingibst, bleibt auf deinem Gerät. Es gibt nichts, was wir über dich wissen könnten.',
     privL: ['Kein Konto', 'Keine Werbung', 'Kein Tracking, keine Cookies', 'Funktioniert auch offline'],
+    privC: 'Keine Cookies, nur eine anonyme Besucherzählung',
     coffeeH: 'Hat dir der Lebenskompass geholfen?', coffeeP: 'Die App ist kostenlos und bleibt es. Wenn sie dir etwas gebracht hat, kannst du mir einen Kaffee spendieren.', coffeeBtn: 'Kaffee spendieren',
     privacy: 'Datenschutz', imprint: 'Impressum', contact: 'Kontakt', home: 'Startseite',
     note: 'Der Lebenskompass ist ein Werkzeug zur Selbstreflexion, kein psychologischer Test.',
@@ -26,6 +27,7 @@ const T = {
     drvH: 'Ten drivers, one compass', drvP: 'Everyone has their own mix. What’s yours?',
     privH: 'Your answers belong to you', privP: 'Everything you enter stays on your device. There is nothing we could know about you.',
     privL: ['No account', 'No ads', 'No tracking, no cookies', 'Works offline too'],
+    privC: 'No cookies, just an anonymous visitor count',
     coffeeH: 'Did Life Compass help you?', coffeeP: 'The app is free and will stay free. If it gave you something, you can buy me a coffee.', coffeeBtn: 'Buy me a coffee',
     privacy: 'Privacy', imprint: 'Legal notice', contact: 'Contact', home: 'Home',
     note: 'Life Compass is a tool for self-reflection, not a psychological test.',
@@ -41,6 +43,7 @@ const T = {
     drvH: 'Diez motores, una brújula', drvP: 'Cada persona tiene su propia mezcla. ¿Cuál es la tuya?',
     privH: 'Tus respuestas son tuyas', privP: 'Todo lo que introduces se queda en tu dispositivo. No hay nada que podamos saber de ti.',
     privL: ['Sin cuenta', 'Sin anuncios', 'Sin seguimiento ni cookies', 'Funciona también sin conexión'],
+    privC: 'Sin cookies, solo un recuento anónimo de visitas',
     coffeeH: '¿Te ha ayudado Brújula vital?', coffeeP: 'La app es gratuita y lo seguirá siendo. Si te ha aportado algo, puedes invitarme a un café.', coffeeBtn: 'Invítame a un café',
     privacy: 'Privacidad', imprint: 'Aviso legal', contact: 'Contacto', home: 'Inicio',
     note: 'Brújula vital es una herramienta de autorreflexión, no un test psicológico.',
@@ -56,6 +59,7 @@ const T = {
     drvH: 'Dix moteurs, une boussole', drvP: 'Chacun a son propre mélange. Quel est le tien\u00a0?',
     privH: 'Tes réponses t’appartiennent', privP: 'Tout ce que tu saisis reste sur ton appareil. Il n’y a rien que nous puissions savoir de toi.',
     privL: ['Pas de compte', 'Pas de pub', 'Pas de suivi, pas de cookies', 'Fonctionne aussi hors ligne'],
+    privC: 'Pas de cookies, juste un comptage anonyme des visites',
     coffeeH: 'Boussole de vie t’a aidé\u00a0?', coffeeP: 'L’app est gratuite et le restera. Si elle t’a été utile, tu peux m’offrir un café.', coffeeBtn: 'Offre-moi un café',
     privacy: 'Confidentialité', imprint: 'Mentions légales', contact: 'Contact', home: 'Accueil',
     note: 'Boussole de vie est un outil de réflexion personnelle, pas un test psychologique.',
@@ -69,6 +73,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const safeUrl = u => /^https:\/\//i.test(u || '') ? u : '';
 // Kaffee-Link nur zeigen, wenn das Impressum vollständig ist (Name, Adresse, E-Mail)
 const legalReady = () => !!(C.name && C.street && C.city && C.email);
+const counterCode = () => /^[a-z0-9-]{2,40}$/.test(C.counter || '') ? C.counter : '';
 const coffeeUrl = () => legalReady() ? safeUrl(C.coffee) : '';
 
 function pickLang() {
@@ -114,7 +119,7 @@ function render(lang) {
     $('#steps').innerHTML = t.steps.map(([h, p], i) => `<article><div class="phone"><div><img src="img/${lang}-${['2-taetigkeiten', '3-werte', '4-ergebnis'][i]}.webp" alt="" loading="lazy" width="640" height="1391"></div></div><div><h3><span>${i + 1}</span>${h}</h3><p>${p}</p></div></article>`).join('');
     const D = window.I18N?.[lang]?.drivers;
     $('#chips').innerHTML = D ? Object.values(D).map((d, i) => `<li>${petal(i % 3 === 0 ? '#ffc83a' : '#ff5b4d')}${d.n}</li>`).join('') : '';
-    $('#privL').innerHTML = t.privL.map(x => `<li>${x}</li>`).join('');
+    $('#privL').innerHTML = t.privL.map((x, i) => `<li>${i === 2 && counterCode() ? t.privC : x}</li>`).join('');
     const store = safeUrl(C.appStore);
     $('#store').outerHTML = store ? `<a id="store" class="btn light" href="${esc(store)}">${t.ctaStore}</a>` : `<span id="store" class="pill">${t.soon}</span>`;
     const coffee = coffeeUrl();
@@ -124,8 +129,16 @@ function render(lang) {
     const L = window.LEGAL?.[page];
     document.title = `${t[page]} – ${t.name}`;
     $('#title').textContent = t[page];
-    $('#body').innerHTML = L ? (L[lang] || L.de)({ cfg, mail, coffee: !!safeUrl(C.coffee) }) : '';
+    $('#body').innerHTML = L ? (L[lang] || L.de)({ cfg, mail, coffee: !!safeUrl(C.coffee), counter: !!counterCode() }) : '';
   }
+}
+
+// Anonyme Besucherzählung (GoatCounter, ohne Cookies) – nur wenn in config.js eingetragen
+if (counterCode()) {
+  const g = document.createElement('script');
+  g.async = true; g.src = 'https://gc.zgo.at/count.js';
+  g.dataset.goatcounter = `https://${counterCode()}.goatcounter.com/count`;
+  document.head.appendChild(g);
 }
 
 let lang = pickLang();
@@ -135,6 +148,7 @@ $('#lang').addEventListener('change', e => { lang = e.target.value; render(lang)
 // Beim Start des Tests die gewählte Sprache an die Web-App übergeben
 document.addEventListener('click', e => {
   if (!e.target.closest('a[href^="app/"]')) return;
+  try { window.goatcounter?.count?.({ path: 'test-gestartet', title: 'Test gestartet', event: true }); } catch (err) {}
   try {
     const k = 'lebenskompass-v1', s = JSON.parse(localStorage.getItem(k) || 'null');
     localStorage.setItem(k, JSON.stringify(s && s.r ? { ...s, lang } : { r: {}, v: {}, step: 0, lang }));

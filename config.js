@@ -21,5 +21,10 @@ window.SITE = {
 
   // Link zur App im App Store, sobald sie freigegeben ist.
   // Leer lassen = es steht „Bald auch als iPhone-App“.
-  appStore: ''
+  appStore: '',
+
+  // GoatCounter-Code für die anonyme Besucherzählung, z. B. 'lebenskompass'
+  // (deine Statistik liegt dann unter https://lebenskompass.goatcounter.com).
+  // Leer lassen = keine Zählung.
+  counter: ''
 };
