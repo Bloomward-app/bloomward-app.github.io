@@ -5,12 +5,12 @@
 // ============================================================
 window.SITE = {
   // Vor- und Nachname (Pflicht für Impressum und Datenschutz)
-  name: '',
+  name: 'Dennis Poetz',
 
   // Postanschrift fürs Impressum (Pflicht, sobald der Kaffee-Link aktiv ist).
   // Eigene Adresse oder die eines Impressum-Dienstes – kein Postfach.
-  street: '',      // z. B. 'Musterstraße 1'
-  city: '',        // z. B. '12345 Musterstadt'
+  street: 'Güterbahnhofstr 5',      // z. B. 'Musterstraße 1'
+  city: '91025 Erlangen',        // z. B. '12345 Musterstadt'
 
   // Kontakt-E-Mail (am besten eine eigene Adresse nur für die App)
   email: '',
