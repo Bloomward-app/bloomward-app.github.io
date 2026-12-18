@@ -16,6 +16,7 @@ const T = {
     privacy: 'Datenschutz', imprint: 'Impressum', contact: 'Kontakt', home: 'Startseite',
     note: 'Der Lebenskompass ist ein Werkzeug zur Selbstreflexion, kein psychologischer Test.',
     faqH: "Häufige Fragen",
+    faqP: "Kurze Antworten auf das, was die meisten wissen wollen, bevor sie loslegen.", faqM: "Noch eine Frage? Schreib mir:",
     faq: [["Was ist der Lebenskompass?", "Ein kostenloser Selbsttest, der dir zeigt, welche inneren Antreiber dich motivieren und welche Tätigkeiten dich erfüllen. Du markierst 40 Tätigkeiten, bewertest 20 kurze Aussagen und bekommst deine drei stärksten Antreiber mit konkreten Ideen."], ["Wie lange dauert der Test?", "Etwa zehn Minuten. Du kannst jederzeit aufhören – deine Antworten bleiben in deinem Browser, bis du sie löschst."], ["Was kostet der Test und brauche ich ein Konto?", "Nichts. Der Lebenskompass ist kostenlos, ohne Anmeldung und ohne Werbung."], ["Was passiert mit meinen Antworten?", "Sie bleiben auf deinem Gerät. Es gibt kein Konto, und deine Antworten werden an keinen Server geschickt. Mit „Neu beginnen“ löschst du alles."], ["Welche Antreiber gibt es?", "Zehn: {D}. Jeder Mensch hat eine eigene Mischung."], ["Ist das ein psychologischer Test?", "Nein. Der Lebenskompass ist ein Werkzeug zur Selbstreflexion und ersetzt keine Beratung oder Therapie. Er soll dir Anstöße geben, worauf du im Alltag mehr Zeit verwenden möchtest."]],
     hint: "Diese Seite gibt es auch auf Deutsch →",
     desc: 'Finde in zehn Minuten heraus, welche Tätigkeiten dich erfüllen und was dich antreibt. Kostenlos, ohne Anmeldung, privat.'
@@ -35,6 +36,7 @@ const T = {
     privacy: 'Privacy', imprint: 'Legal notice', contact: 'Contact', home: 'Home',
     note: 'Life Compass is a tool for self-reflection, not a psychological test.',
     faqH: "Frequently asked questions",
+    faqP: "Short answers to what most people want to know before they start.", faqM: "Still have a question? Write to me:",
     faq: [["What is Life Compass?", "A free self-reflection test that shows you which inner drivers motivate you and which activities fulfil you. You mark 40 activities, rate 20 short statements and get your three strongest drivers with concrete ideas."], ["How long does the test take?", "About ten minutes. You can stop at any time – your answers stay in your browser until you delete them."], ["Does it cost anything, and do I need an account?", "No. Life Compass is free, with no sign-up and no ads."], ["What happens to my answers?", "They stay on your device. There is no account, and your answers are never sent to a server. “Start over” deletes everything."], ["Which drivers are there?", "Ten: {D}. Everyone has their own mix."], ["Is this a psychological test?", "No. Life Compass is a tool for self-reflection and does not replace counselling or therapy. It gives you ideas about what you might want to spend more of your time on."]],
     hint: "This page is also available in English →",
     desc: 'Find out in ten minutes which activities fulfil you and what drives you. Free, no sign-up, private.'
@@ -54,6 +56,7 @@ const T = {
     privacy: 'Privacidad', imprint: 'Aviso legal', contact: 'Contacto', home: 'Inicio',
     note: 'Brújula vital es una herramienta de autorreflexión, no un test psicológico.',
     faqH: "Preguntas frecuentes",
+    faqP: "Respuestas breves a lo que la mayoría quiere saber antes de empezar.", faqM: "¿Tienes otra pregunta? Escríbeme:",
     faq: [["¿Qué es Brújula vital?", "Un test gratuito de autorreflexión que te muestra qué motores internos te impulsan y qué actividades te llenan. Marcas 40 actividades, valoras 20 frases breves y recibes tus tres motores más fuertes con ideas concretas."], ["¿Cuánto dura el test?", "Unos diez minutos. Puedes parar cuando quieras: tus respuestas se quedan en tu navegador hasta que las borres."], ["¿Cuesta algo? ¿Necesito una cuenta?", "No. Brújula vital es gratis, sin registro y sin anuncios."], ["¿Qué pasa con mis respuestas?", "Se quedan en tu dispositivo. No hay cuenta y tus respuestas no se envían a ningún servidor. Con «Empezar de nuevo» lo borras todo."], ["¿Qué motores hay?", "Diez: {D}. Cada persona tiene su propia mezcla."], ["¿Es un test psicológico?", "No. Brújula vital es una herramienta de autorreflexión y no sustituye el asesoramiento ni la terapia. Te da ideas sobre a qué te gustaría dedicar más tiempo."]],
     hint: "Esta página también está en español →",
     desc: 'Descubre en diez minutos qué actividades te llenan y qué te mueve. Gratis, sin registro, privado.'
@@ -73,6 +76,7 @@ const T = {
     privacy: 'Confidentialité', imprint: 'Mentions légales', contact: 'Contact', home: 'Accueil',
     note: 'Boussole de vie est un outil de réflexion personnelle, pas un test psychologique.',
     faqH: "Questions fréquentes",
+    faqP: "Des réponses courtes à ce que la plupart des gens veulent savoir avant de commencer.", faqM: "Une autre question ? Écris-moi :",
     faq: [["Qu’est-ce que Boussole de vie ?", "Un test gratuit de réflexion personnelle qui te montre quels moteurs intérieurs te motivent et quelles activités te nourrissent. Tu coches 40 activités, tu évalues 20 phrases courtes et tu obtiens tes trois moteurs les plus forts avec des idées concrètes."], ["Combien de temps dure le test ?", "Environ dix minutes. Tu peux t’arrêter à tout moment : tes réponses restent dans ton navigateur jusqu’à ce que tu les effaces."], ["Est-ce payant ? Faut-il un compte ?", "Non. Boussole de vie est gratuit, sans inscription et sans publicité."], ["Que deviennent mes réponses ?", "Elles restent sur ton appareil. Il n’y a pas de compte et tes réponses ne sont envoyées à aucun serveur. « Recommencer » efface tout."], ["Quels sont les moteurs ?", "Dix : {D}. Chacun a son propre mélange."], ["Est-ce un test psychologique ?", "Non. Boussole de vie est un outil de réflexion personnelle et ne remplace ni un accompagnement ni une thérapie. Il te donne des pistes sur ce à quoi tu aimerais consacrer plus de temps."]],
     hint: "Cette page existe aussi en français →",
     desc: 'Découvre en dix minutes quelles activités te nourrissent et ce qui te fait avancer. Gratuit, sans inscription, privé.'
@@ -141,7 +145,7 @@ function render(lang) {
     const D = window.I18N?.[lang]?.drivers;
     $('#chips').innerHTML = D ? Object.values(D).map((d, i) => `<li>${petal(i % 3 === 0 ? '#ffc83a' : '#ff5b4d')}<div><b>${d.n}</b><span>${d.d}</span></div></li>`).join('') : '';
     const names = D ? Object.values(D).map(d => d.n).join(', ') : '';
-    $('#faq').innerHTML = t.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a.replace('{D}', names)}</p></details>`).join('');
+    $('#faq').innerHTML = t.faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a.replace('{D}', names)}</p></details>`).join('');
     $('#privL').innerHTML = t.privL.map((x, i) => `<li>${i === 2 && counterCode() ? t.privC : x}</li>`).join('');
     const store = safeUrl(C.appStore);
     $('#store').outerHTML = store ? `<a id="store" class="btn light" href="${esc(store)}">${t.ctaStore}</a>` : `<span id="store" class="pill">${t.soon}</span>`;
