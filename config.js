@@ -13,7 +13,7 @@ window.SITE = {
   city: '91025 Erlangen',        // z. B. '12345 Musterstadt'
 
   // Kontakt-E-Mail (am besten eine eigene Adresse nur für die App)
-  email: '',
+  email: 'vhh8fm8yy4@private.icloud.com',
 
   // Dein Buy-Me-a-Coffee-Link, z. B. 'https://buymeacoffee.com/deinname'
   // Leer lassen = Kaffee-Bereich wird nicht angezeigt.
