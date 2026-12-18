@@ -1,7 +1,7 @@
 {
 // ---------- Daten ----------
 // Gewichtung jeder Tätigkeit (gleiche Reihenfolge wie acts in i18n.js)
-const W = ['kre2 ruh1','kre2 ver1','kre2 ler1','kre1 mei2','kre1 ver1 hel1','kre2 ord1','ver2','ver1 fue1 ord1','ver2 ruh1','hel2 ver1','hel2 fue1','hel1 ler1 fue1','hel1 ruh2','ler2','ler2 mei1','ler1 mei2','ler2 ver1','mei2 abe1','mei2 ord1','mei2','fre2 abe2','fre2 fue1','abe2 fre1','abe2 ler1','abe2','fue2 ver1','fue2','fue2 hel1','fue1 fre1 hel1','ord2','ord2','ord2 ruh1','ruh2 abe1','ruh2','ruh2 fre1','fre1 ler1 mei1','ver1 kre1 hel1','hel2 fue1','fre2','ord2 mei1','kre2 mei1 ler1','ler2 mei1','ler2 ord1'];
+const W = ['kre2 ruh1','kre2 ver1','kre2 ler1','kre1 mei2','kre1 ver1 hel1','kre2 ord1','ver2','ver2 fue1 ord1','ver2','hel2 ver1','hel2 ver1','hel2 ler1','hel1 ruh2','ler2','ler2 mei1','ler1 mei2','ler2 ver1','mei2','mei2 ord1','mei2','fre2 abe2','fre2 fue1','abe2 fre1','abe2 ler1','abe2','fue2 ver1','fue2','fue2 ord1','fue2 fre1 hel1','ord2','ord2','ord2 ruh1','ruh2 abe1','ruh2','ruh2 fre1','fre2 ler1 mei1','ver2 kre1','hel2 fue1','fre2','ord2 mei1','kre2 mei1 ler1','ler2 mei1','ler2 ord1'];
 // Themengruppe je Tätigkeit (Index in groups)
 const GA = [0,0,0,0,0,0,1,1,1,1,1,1,5,2,2,2,2,2,2,2,3,3,3,3,3,4,4,4,4,4,4,4,5,5,5,2,1,1,3,4,2,2,2];
 const A = W.map((w, i) => ({ id: 'a' + i, i, w: Object.fromEntries(w.split(' ').map(x => [x.slice(0, 3), +x[3]])) }));
@@ -54,16 +54,33 @@ function pickLang() {
 
 // ---------- Auswertung ----------
 function scoreMap() {
-  const hasA = marked() > 0, out = {};
+  // Tätigkeiten zählen mit jeder markierten mehr, ab 8 Stück zu 55 %
+  const m = marked(), wA = .55 * Math.min(1, m / 8), out = {};
+  // Würfel für echte Gleichstände: hängt nur von deinen Antworten ab, bevorzugt also keinen Antreiber
+  const seed = [...Object.values(S.r), ...Object.values(S.v)].reduce((x, y) => x + y, 0);
   for (const k of K) {
     let num = 0, den = 0;
-    for (const a of A) { const w = a.w[k] || 0; if (w) { den += 2 * w; num += (S.r[a.id] || 0) * w; } }
-    const act = den ? num / den : 0;
+    // Hauptgewicht zählt im Nenner voll, Nebengewicht nur halb – so haben alle Antreiber ähnliche Chancen
+    for (const a of A) { const w = a.w[k] || 0; if (w) { den += w === 2 ? 4 : 1; num += (S.r[a.id] || 0) * w; } }
+    const act = den ? Math.min(1, num / den) : 0;
     const vs = V.filter(v => v.k === k && S.v[v.id]).map(v => (S.v[v.id] - 1) / 4);
     const val = vs.length ? vs.reduce((x, y) => x + y, 0) / vs.length : null;
-    out[k] = val == null ? act : hasA ? .55 * act + .45 * val : val;
+    // winziger Zuschlag bei Gleichstand: erst Tätigkeiten, dann die stärkere Einzelaussage, dann der Würfel
+    out[k] = (val == null ? act : m ? wA * act + (1 - wA) * val : val) + act * 1e-6 + (vs.length ? Math.max(...vs) : 0) * 1e-8 + ((K.indexOf(k) + seed) % K.length) * 1e-10;
   }
   return out;
+}
+// Top 3 nur aus Antreibern über 0; knapper Platz 3 und gleichförmige Antworten erkennen
+function top3(r) {
+  const t3 = r.filter(d => d.sc > .005).slice(0, 3), nx = r[t3.length];
+  const close = t3.length === 3 && nx && nx.sc > .005 && t3[2].sc - nx.sc < .04 ? nx : null;
+  return { t3, close, flat: r[0].sc - r[r.length - 1].sc < .1 };
+}
+function leadText(r) {
+  const { t3, close, flat } = top3(r);
+  if (!t3.length || flat) return T.ui.lead;
+  const c = t3[2] && close ? { ...t3[2], s: `${t3[2].s} ${T.ui.orW} ${close.s}` } : t3[2];
+  return T.ui.formula(t3[0], t3[1], c);
 }
 function rank(sc) {
   const max = Math.max(...Object.values(sc));
@@ -99,7 +116,7 @@ function drawCompass() {
   const svg = $('cmp'), W2 = svg.clientWidth || 320, c = W2 / 2, mini = W2 < 120, R = mini ? c - 2 : Math.max(40, c - 92), r0 = mini ? 5 : 14;
   const sc = scoreMap(), r = rank(sc), any = r[0].sc > 0;
   const rel = Object.fromEntries(r.map(d => [d.k, d.rel]));
-  const top = new Set(r.slice(0, 3).filter(d => d.sc > 0).map(d => d.k));
+  const tp = top3(r), top = new Set(tp.flat ? [] : tp.t3.map(d => d.k));
   const p = (ang, rad) => [c + Math.cos(ang) * rad, c + Math.sin(ang) * rad];
   let g = '';
   for (const f of [.33, .66, 1]) g += `<circle cx="${c}" cy="${c}" r="${r0 + (R - r0) * f}" fill="none" stroke="rgba(255,255,255,.13)"/>`;
@@ -115,8 +132,8 @@ function drawCompass() {
   g += `<circle cx="${c}" cy="${c}" r="${r0 * .55}" fill="#fbeef2"/>`;
   svg.setAttribute('viewBox', `0 0 ${W2} ${W2}`);
   svg.innerHTML = g;
-  const lead = r.filter(d => d.sc > 0).slice(0, 3);
-  $('lead').innerHTML = lead.length ? lead.map(d => `<li class="hi">${d.s}</li>`).join('') : `<li>${T.ui.compassEmpty}</li>`;
+  const lead = tp.flat ? [] : tp.t3;
+  $('lead').innerHTML = lead.length ? lead.map(d => `<li class="hi">${d.s}</li>`).join('') : `<li>${marked() || answered() ? T.ui.level : T.ui.compassEmpty}</li>`;
 }
 
 function counts() {
@@ -131,26 +148,32 @@ function counts() {
 function renderRes() {
   const u = T.ui, m = marked(), n = answered();
   if (!m && !n) { $('res').innerHTML = `<p class="intro">${u.resEmpty}</p><div class="row"><button class="btn" data-go="0">${u.start}</button></div>`; return; }
-  const r = rank(scoreMap()), [a, b, c] = r, t3 = r.slice(0, 3);
-  // Wer „Helfen“ und „Ruhe“ oben hat (oder viel Zeit für sich braucht), bekommt sanftere Tipps statt noch mehr Aufgaben
-  const gentle = t3.some(d => d.k === 'hel') && (t3.some(d => d.k === 'ruh') || S.v.v19 >= 4);
-  const tip = d => gentle && d.k === 'hel' ? { ...d, id: d.id2, sh: d.sh2, st: d.st2, soft: true } : d;
-  const topK = new Set(t3.map(d => d.k)), GIVE = [4,7,9,10,11,37];
-  // nur vorschlagen, was vor allem zu einem der drei stärksten Antreiber gehört; Abgewähltes nicht
-  const fits = x => { const mx = Math.max(...Object.values(x.w)); return Object.entries(x.w).some(([k, v]) => v === mx && topK.has(k)); };
+  const r = rank(scoreMap()), [a, b, c] = r, { t3, close, flat } = top3(r), few = m + n < 4, show = !few && !flat;
+  // Sanfter Zusatz für Menschen, die ohnehin viel geben: „Beitragen“ oben und Ruhe wichtig
+  const hi = t3.findIndex(d => d.k === 'hel'), gentle = hi >= 0 && (t3.some(d => d.k === 'ruh') || (hi < 2 && S.v.v19 === 5));
+  const low = new Set(r.slice(-3).map(d => d.k)), GIVE = [4,7,9,10,11,37];
+  // Vorschläge: Hauptgewicht bei einem der stärksten Antreiber, nichts für die schwächsten, nichts Abgewähltes
+  const cand = A.filter(x => !S.r[x.id] && !S.off?.[x.id] && !(gentle && GIVE.includes(x.i)) && t3.some(d => x.w[d.k] === 2))
+    .map(x => ({ x, t: T.acts[x.i], f: t3.reduce((s, d, i) => s + (x.w[d.k] || 0) * (3 - i), 0) - Object.entries(x.w).reduce((s, [k, v]) => s + (low.has(k) ? v : 0), 0) }))
+    .filter(y => y.f > 0).sort((p, q) => q.f - p.f);
+  const pick = [];
+  t3.forEach(d => { const y = cand.find(y => y.x.w[d.k] === 2 && !pick.includes(y)); if (y) pick.push(y); });
+  cand.forEach(y => { if (pick.length < 6 && !pick.includes(y)) pick.push(y); });
+  const tryA = show ? pick.sort((p, q) => q.f - p.f).map(y => y.t) : [];
   const fav = A.filter(x => S.r[x.id] === 2).map(x => T.acts[x.i]);
   const likes = A.filter(x => S.r[x.id] === 1).map(x => T.acts[x.i]);
-  const tryA = A.filter(x => !S.r[x.id] && !S.off?.[x.id] && fits(x) && !(gentle && (GIVE.includes(x.i) || x.w.hel))).map(x => ({ t: T.acts[x.i], f: t3.reduce((s, d, i) => s + (x.w[d.k] || 0) * (3 - i), 0) })).filter(x => x.f > 0).sort((x, y) => y.f - x.f).slice(0, 6).map(x => x.t);
   $('res').innerHTML = `
-  ${n < V.length ? `<div class="hint"><p>${u.partial(n, V.length)}</p><button class="btn ghost" data-go="1">${u.goOn}</button></div>` : m < 8 ? `<p class="hint">${u.thin(V.length)}</p>` : ''}
-  <div class="top">${t3.map(tip).map((d, i) => `<article><div class="medal">${i + 1}</div><h3>${d.n}</h3><p>${d.d}</p>
-    <div class="det"><div><b>${d.soft ? u.bloom2 : u.bloom}</b><ul>${d.id.map(x => `<li>${x}</li>`).join('')}</ul></div>
+  ${!show ? `<div class="hint"><p>${few ? u.few : u.flat}</p><button class="btn ghost" data-go="${m < 4 ? 0 : 1}">${u.addMore}</button></div>` : n < V.length ? `<div class="hint"><p>${n ? u.partial(n, V.length) : u.noVals(V.length)}</p><button class="btn ghost" data-go="1">${u.goOn}</button></div>` : m < 8 ? `<p class="hint">${u.thin(V.length)}</p>` : ''}
+  ${show ? `<div class="top">${t3.map((d, i) => `<article><div class="medal">${i + 1}</div><h3>${d.n}</h3><p>${d.d}</p>
+    ${gentle && d.k === 'hel' ? `<div class="give"><b>${u.give}</b><p>${d.sh2}</p><ul>${d.id2.map(x => `<li>${x}</li>`).join('')}</ul><p>${d.st2}</p></div>` : ''}
+    <div class="det"><div><b>${u.bloom}</b><ul>${d.id.map(x => `<li>${x}</li>`).join('')}</ul></div>
     <div><b>${u.watch}</b>${d.sh}</div>
     <div><b>${u.step}</b>${d.st}</div>
     <div><b>${u.job}</b><p class="jq">${d.jq}</p><p class="jf">${d.jf}</p></div></div></article>`).join('')}</div>
-  <div class="dec"><h3>${u.decH}</h3><p>${u.decP}</p><ol>${t3.map(d => `<li>${d.jq}</li>`).join('')}</ol></div>
+  ${close ? `<p class="close">${u.nearly(close.n)}</p>` : ''}
+  <div class="dec"><h3>${u.decH}</h3><p>${u.decP}</p><ol>${t3.map(d => `<li>${d.jq}</li>`).join('')}</ol></div>` : ''}
   <h3 class="sub">${u.allH}</h3>
-  <div class="bars">${bars(r)}</div>
+  <div class="bars">${bars(r, show ? t3.length : 0)}</div>
   <p class="pctn">${u.pctNote} <a href="../${{ de: 'index.html', en: 'en.html', es: 'es.html', fr: 'fr.html' }[S.lang] || 'index.html'}#faq">${u.how}</a></p>
   ${fav.length || likes.length ? `<h3 class="sub">${u.nowH}</h3>${fav.length ? `<p class="grp">${u.love}</p><div class="chips">${fav.map(x => `<span>${x}</span>`).join('')}</div>` : ''}${likes.length ? `<p class="grp">${u.like}</p><div class="chips lk">${likes.map(x => `<span>${x}</span>`).join('')}</div>` : ''}<p class="ok">${u.nowNote}</p>` : ''}
   ${tryA.length ? `<h3 class="sub">${u.tryH}</h3><div class="chips try">${tryA.map(x => `<span>${x}</span>`).join('')}</div><p class="ok">${u.tryNote}</p>` : ''}
@@ -160,7 +183,7 @@ function renderRes() {
   <p class="note">${u.note}</p>`;
 }
 const pct = x => new Intl.NumberFormat(S.lang || 'de', { style: 'percent', maximumFractionDigits: 0 }).format(x);
-const bars = r => r.map((d, i) => `<div class="bar${i < 3 ? ' hi' : ''}"><span>${d.s}</span><div><i style="width:${Math.round(Math.max(2, d.sc * 100))}%"></i></div><b>${pct(d.sc)}</b></div>`).join('');
+const bars = (r, hi = 3) => r.map((d, i) => `<div class="bar${i < hi ? ' hi' : ''}"><span>${d.s}</span><div><i style="width:${Math.round(Math.max(2, d.sc * 100))}%"></i></div><b>${pct(d.sc)}</b></div>`).join('');
 
 // Link zur Startseite in der gewählten Sprache
 function shareUrl() {
@@ -169,7 +192,7 @@ function shareUrl() {
 }
 // Kurz und ohne Persönliches: nur die drei stärksten Antreiber
 function summary() {
-  const u = T.ui, t = rank(scoreMap()).slice(0, 3), url = shareUrl();
+  const u = T.ui, t = top3(rank(scoreMap())).t3, url = shareUrl();
   return [`${u.myC}: ${t.map((d, i) => `${i + 1}. ${d.n}`).join(' · ')}`, url ? `\n${u.yours} ${url}` : ''].join('\n');
 }
 
@@ -280,10 +303,11 @@ document.addEventListener('click', async e => {
 
 // Kopfbereich: im Ergebnis „Fertig!“ + Kernsatz statt Einleitung
 function head(s) {
-  const u = T.ui, done = s === 2 && (marked() || answered()), r = done ? rank(scoreMap()) : null;
+  const u = T.ui, m = marked(), n = answered(), done = s === 2 && (m || n), r = done ? rank(scoreMap()) : null;
+  const ok = done && m + n >= 4 && !top3(r).flat && top3(r).t3.length > 0;
   const q = k => document.querySelector(`[data-t=${k}]`);
-  q('h1').textContent = done ? (answered() === V.length ? u.doneH : u.almostH) : u.h1;
-  q('lead').textContent = done ? u.formula(r[0], r[1], r[2]) : u.lead;
+  q('h1').textContent = done ? (ok && n === V.length ? u.doneH : u.almostH) : u.h1;
+  q('lead').textContent = ok ? leadText(r) : u.lead;
   q('compassH').textContent = done ? u.compassDone : u.compassH;
   q('compassP').hidden = done;
   document.body.dataset.step = s;
