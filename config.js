@@ -26,5 +26,5 @@ window.SITE = {
   // GoatCounter-Code für die anonyme Besucherzählung, z. B. 'lebenskompass'
   // (deine Statistik liegt dann unter https://lebenskompass.goatcounter.com).
   // Leer lassen = keine Zählung.
-  counter: ''
+  counter: 'fatjeotan'
 };
