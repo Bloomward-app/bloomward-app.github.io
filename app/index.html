@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dein Lebenskompass</title>
+<meta name="claude:search" content="Ein interaktiver Selbsttest in Deutsch, Englisch, Spanisch und Französisch, der zeigt, welche inneren Antreiber und Tätigkeiten Sinn und Erfüllung geben. Man markiert Tätigkeiten, bewertet kurze Aussagen und erhält einen Kompass mit den stärksten Antreibern, passenden Tätigkeiten, Notizen und einem Verlauf. Korallenrote Kopfzeile mit Sprachauswahl, eine dunkle Kompass-Grafik mit wachsenden Blütenblättern. Ähnlich wie ein Werte-Test, Ikigai-Übung oder Motivationsprofil.">
+<meta name="theme-color" content="#ff5b4d">
+<style>
+@font-face{font-family:Fraunces;font-weight:600;font-display:swap;src:url(fonts/fraunces-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(fonts/figtree-latin-700-normal.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0f1e);--ink:light-dark(#26122d,#f8ecf1);--mut:light-dark(#6d5873,#c3b0c8);--line:light-dark(#ecdfe6,#3a2742);--coral:light-dark(#ff5b4d,#e8503f);--tint:light-dark(#ffe6e2,#47202a);--plum:light-dark(#2b1433,#2c1734);--card:light-dark(#fff,#221427);--sun:#ffc83a;--on:#1d0c22}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:16px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left));padding-right:max(5vw,16px,env(safe-area-inset-right))}
+header{background:var(--coral);color:var(--on);padding-top:calc(env(safe-area-inset-top) + clamp(16px,3vw,32px))}
+header>div,main{max-width:1240px;margin:0 auto}
+.bar0{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:clamp(12px,2vw,20px)}
+.bar0 b{font-size:15px}
+.bar0 label{display:flex;align-items:center;gap:8px;font-size:15px}
+#lang{appearance:none;-webkit-appearance:none;background:rgba(255,255,255,.35);border:0;border-radius:12px;padding:10px 32px 10px 14px;min-height:44px;font-size:16px;font-weight:600;color:var(--on);background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+h1{font-size:clamp(32px,5vw,52px)}
+header p{max-width:62ch;margin:12px 0 0;font-size:17px}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-top:22px}
+nav button{border:0;background:transparent;color:var(--on);padding:12px 16px;border-radius:14px 14px 0 0;font-weight:700;min-height:44px}
+nav button[aria-current=true]{background:var(--bg);color:var(--ink)}
+nav small{font-weight:400;opacity:.75;margin-left:6px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(24px,4vw,48px);padding-top:clamp(24px,4vw,48px);padding-bottom:calc(env(safe-area-inset-bottom) + 48px)}
+aside{position:sticky;top:calc(env(safe-area-inset-top) + 16px);align-self:start;background:var(--plum);color:#fbeef2;border-radius:22px;padding:20px}
+aside h2{font-size:22px}
+aside p{margin:6px 0 0;color:#d9c6dd;font-size:15px}
+#cmp{display:block;width:100%;aspect-ratio:1;margin:8px 0;overflow:visible}
+#lead{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+#lead li{background:rgba(255,255,255,.1);border-radius:99px;padding:6px 12px;font-size:14px}
+#lead li.hi:first-child{background:var(--sun);color:var(--on);font-weight:700}
+section h2{font-size:clamp(26px,3vw,34px)}
+.intro{color:var(--mut);max-width:65ch;margin:10px 0 20px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mut);margin-bottom:16px}
+.legend span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1.5px solid var(--line)}
+.legend .l1::before{background:var(--tint);border-color:var(--coral)}
+.legend .l2::before{background:var(--coral);border-color:var(--coral)}
+#acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+#acts button{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;min-height:72px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;transition:background .15s,border-color .15s}
+#acts .s1{background:var(--tint);border-color:var(--coral)}
+#acts .s2{background:var(--coral);border-color:var(--coral);color:var(--on)}
+#acts small{font-size:13px;color:var(--mut)}
+#acts .s2 small{color:var(--on);font-weight:700}
+@media(hover:hover){#acts button:hover{border-color:var(--coral)}}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:24px}
+.btn{border:0;border-radius:12px;padding:12px 20px;min-height:44px;font-weight:700;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.coral{background:var(--coral);color:var(--on)}
+.count,.ok{color:var(--mut);font-size:15px}
+#vals{list-style:none;margin:0;padding:0}
+#vals li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.scale{display:flex;gap:6px}
+.scale button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
+.scale button.on{background:var(--coral);border-color:var(--coral);color:var(--on)}
+.ends{display:flex;justify-content:flex-end;gap:20px;font-size:13px;color:var(--mut);margin-bottom:4px}
+.formula{font-family:Fraunces,Georgia,serif;font-size:clamp(24px,3.2vw,34px);line-height:1.2;margin:12px 0 8px;max-width:30ch}
+.hint{background:var(--tint);border-radius:12px;padding:12px 16px;margin:16px 0;font-size:15px}
+.top{display:grid;gap:28px;margin-top:28px}
+.top article{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px}
+.medal{grid-row:span 3;width:56px;height:56px;border-radius:50%;background:var(--coral);color:var(--on);display:grid;place-items:center;font:600 24px Fraunces,serif}
+.top article:first-child .medal{background:var(--sun)}
+.top h3{font-size:26px}
+.top p{margin:0;max-width:65ch}
+.det{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px 24px;margin-top:10px;font-size:15px}
+.det b{display:block;font-size:14px;color:var(--mut);font-weight:600}
+.det ul{margin:4px 0 0;padding-left:18px}
+h3.sub{font-size:22px;margin:40px 0 12px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.bar div{height:14px;border-radius:7px;background:var(--line)}
+.bar i{display:block;height:100%;border-radius:7px;background:var(--coral)}
+.bar.hi i{background:var(--sun)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1.5px solid var(--coral);border-radius:99px;padding:6px 12px;font-size:15px}
+.chips.try span{border-style:dashed;border-color:var(--mut)}
+.qs{display:grid;gap:18px}
+.qs label{display:grid;gap:8px;font-weight:600}
+textarea{width:100%;min-height:84px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);font-size:16px;font-weight:400;resize:vertical}
+.rem{background:var(--tint);border-radius:18px;padding:18px 20px;margin-top:36px}
+.rem h3{font-size:22px}
+.rem p{margin:6px 0 12px}
+.rem .row{margin-top:0;justify-content:flex-start}
+.rem label{display:flex;align-items:center;gap:8px}
+.rem select,.rem input{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);font-size:16px}
+.note{font-size:13px;color:var(--mut);margin-top:32px;max-width:70ch}
+.hist{display:grid;gap:16px;margin-top:20px}
+.hist article{border:1.5px solid var(--line);border-radius:18px;padding:18px 20px}
+.hist time{font-size:14px;color:var(--mut)}
+.hist .formula{font-size:22px;margin:6px 0 12px}
+.hist details{margin-top:12px}
+.hist summary{cursor:pointer;font-weight:600;min-height:32px}
+.hist dl{margin:8px 0 0}.hist dt{font-weight:600;margin-top:8px}.hist dd{margin:2px 0 0;white-space:pre-wrap}
+#sitelinks:not([hidden]){display:flex;flex-wrap:wrap;gap:8px 24px;max-width:1240px;margin:0 auto;padding-top:20px;padding-bottom:calc(env(safe-area-inset-bottom) + 28px);border-top:1px solid var(--line);font-size:15px}
+#sitelinks a{color:var(--mut);min-height:32px;display:inline-flex;align-items:center}
+@media(max-width:640px){#vals li{grid-template-columns:minmax(0,1fr)}.ends{justify-content:flex-start}}
+@media(max-width:880px){main{grid-template-columns:minmax(0,1fr)}aside{position:static;order:-1;max-width:460px;width:100%;justify-self:center}}
+@media(max-width:480px){nav{gap:0}nav button{padding:12px 10px}nav small{display:none}.bar0 label span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band"><div>
+<div class="bar0"><b data-t="appName">Lebenskompass</b><label for="lang"><span data-t="lang">Sprache</span><select id="lang"></select></label></div>
+<h1 data-t="h1">Was treibt dich an?</h1>
+<p data-t="lead">Markiere, was dir Energie gibt, sag, wie sehr dich ein paar Sätze treffen – und dein Kompass zeigt dir, welche Antreiber dein Leben mit Sinn füllen und welche Tätigkeiten dich glücklicher machen.</p>
+<nav>
+<button id="t0" data-s="0"><span>Tätigkeiten</span><small id="c0"></small></button>
+<button id="t1" data-s="1"><span>Werte</span><small id="c1"></small></button>
+<button id="t2" data-s="2"><span>Ergebnis</span></button>
+<button id="t3" data-s="3"><span>Verlauf</span><small id="c3"></small></button>
+</nav>
+</div></header>
+
+<main class="band">
+<div>
+<section id="s0">
+<h2 data-t="actsH">Was gibt dir Energie?</h2>
+<p class="intro" data-t="actsIntro"></p>
+<div class="legend"><span class="l1" data-t="like">Mag ich</span><span class="l2" data-t="love">Erfüllt mich</span></div>
+<div id="acts"></div>
+<div class="row"><span class="count" id="ac"></span><button class="btn" data-go="1" data-t="next">Weiter zu den Werten</button></div>
+</section>
+
+<section id="s1" hidden>
+<h2 data-t="valsH">Wie sehr trifft das auf dich zu?</h2>
+<p class="intro" data-t="valsIntro"></p>
+<div class="ends"><span data-t="low">1 = gar nicht</span><span data-t="high">5 = voll und ganz</span></div>
+<ul id="vals"></ul>
+<div class="row"><button class="btn ghost" data-go="0" data-t="back">Zurück</button><span class="count" id="vc"></span><button class="btn" data-go="2" data-t="toRes">Ergebnis ansehen</button></div>
+</section>
+
+<section id="s2" hidden>
+<h2 data-t="resH">Dein Kompass</h2>
+<div id="res"></div>
+</section>
+
+<section id="s3" hidden>
+<h2 data-t="histH">Dein Verlauf</h2>
+<p class="intro" data-t="histIntro"></p>
+<div id="hist" class="hist"></div>
+</section>
+</div>
+
+<aside>
+<h2 data-t="compassH">Dein Kompass wächst mit</h2>
+<p data-t="compassP">Jede Antwort lässt die Blätter deiner Antreiber wachsen.</p>
+<svg id="cmp" role="img"></svg>
+<ul id="lead"></ul>
+</aside>
+</main>
+<footer id="sitelinks" class="band" hidden></footer>
+
+<script src="js/vendor/capacitor.js"></script>
+<script src="js/vendor/preferences.js"></script>
+<script src="js/vendor/share.js"></script>
+<script src="js/vendor/local-notifications.js"></script>
+<script src="js/vendor/status-bar.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

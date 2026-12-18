@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lebenskompass – Finde heraus, was dich wirklich antreibt</title>
+<meta name="claude:search" content="Die Website zur App Lebenskompass in vier Sprachen: eine Startseite mit Handy-Screenshots, drei Schritten, den zehn Antreibern und einem Link zum Test im Browser. Korallenrote Titelfläche, dunkle Fläche mit den Antreibern, gelber Unterstützen-Bereich. Ähnlich wie eine App-Landingpage oder Produktseite.">
+<meta name="description" content="Finde in zehn Minuten heraus, welche Tätigkeiten dich erfüllen und was dich antreibt. Kostenlos, ohne Anmeldung, privat.">
+<meta name="theme-color" content="#ff5b4d">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="home">
+<header>
+  <div class="top">
+    <a class="brand" href="index.html"><i></i><b data-s="name">Lebenskompass</b></a>
+    <label class="lang" for="lang"><span data-s="lang">Sprache</span><select id="lang"></select></label>
+  </div>
+  <div class="hero">
+    <div class="txt">
+      <h1 data-s="heroH">Finde heraus, was dich wirklich antreibt</h1>
+      <p data-s="heroP">Der Lebenskompass zeigt dir in zehn Minuten, welche Tätigkeiten dich erfüllen und was deinem Leben Sinn gibt. Kostenlos, ohne Anmeldung, ganz privat.</p>
+      <div class="ctas">
+        <a class="btn dark" href="app/index.html" data-s="ctaWeb">Test im Browser starten</a>
+        <span id="store" class="pill" data-s="soon">Bald auch als iPhone-App</span>
+      </div>
+    </div>
+    <div class="phone"><div><img id="heroImg" src="img/de-1-kompass.webp" alt="" width="640" height="1391"></div></div>
+  </div>
+</header>
+
+<section class="band"><div class="wrap">
+  <h2 data-s="howH">So funktioniert’s</h2>
+  <p class="lede" data-s="howP"></p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band drv"><div class="wrap">
+  <h2 data-s="drvH">Zehn Antreiber, ein Kompass</h2>
+  <p class="lede" data-s="drvP"></p>
+  <ul class="chips" id="chips"></ul>
+</div></section>
+
+<section class="band"><div class="wrap priv">
+  <div><h2 data-s="privH">Deine Antworten gehören dir</h2><p class="lede" data-s="privP"></p></div>
+  <ul id="privL"></ul>
+</div></section>
+
+<section class="band coffee" id="coffee" hidden><div class="wrap">
+  <h2 data-s="coffeeH"></h2>
+  <p data-s="coffeeP"></p>
+  <a class="btn dark" id="coffeeBtn" href="#" rel="noopener" data-s="coffeeBtn"></a>
+</div></section>
+
+<footer><div class="wrap">
+  <nav><a href="datenschutz.html" data-s="privacy">Datenschutz</a><a href="impressum.html" data-s="imprint">Impressum</a><span><span data-s="contact">Kontakt</span>: <span data-mail></span></span></nav>
+  <p data-s="note">Der Lebenskompass ist ein Werkzeug zur Selbstreflexion, kein psychologischer Test.</p>
+</div></footer>
+
+<script src="config.js"></script>
+<script src="app/js/i18n.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
