@@ -72,7 +72,7 @@ function rank(sc) {
 // ---------- Darstellung ----------
 function renderStatic() {
   document.documentElement.lang = S.lang;
-  document.title = T.ui.appName;
+  document.title = `${T.ui.appName} – ${T.ui.h1}`;
   document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T.ui[e.dataset.t]; });
   T.ui.tabs.forEach((t, i) => { $('t' + i).firstChild.textContent = t; });
   $('lang').innerHTML = LANGS.map(l => `<option value="${l}"${l === S.lang ? ' selected' : ''}>${I18N[l].name}</option>`).join('');
@@ -80,7 +80,9 @@ function renderStatic() {
   // Nur in der Web-Version auf der Website: Links zu Startseite, Datenschutz, Impressum
   if (onSite) {
     const f = $('sitelinks'); f.hidden = false;
-    f.innerHTML = `<a href="../index.html">${T.ui.site}</a><a href="../datenschutz.html">${T.ui.privacy}</a><a href="../impressum.html">${T.ui.imprint}</a>`;
+    const home = { de: 'index.html', en: 'en.html', es: 'es.html', fr: 'fr.html' }[S.lang] || 'index.html';
+    try { localStorage.setItem('lebenskompass-site-lang', S.lang); } catch (e) {}
+    f.innerHTML = `<a href="../${home}">${T.ui.site}</a><a href="../datenschutz.html">${T.ui.privacy}</a><a href="../impressum.html">${T.ui.imprint}</a>`;
   }
 }
 
@@ -299,6 +301,5 @@ async function boot(d) {
   const ro = new ResizeObserver(drawCompass); ro.observe($('cmp'));
   if (native) { SB?.setStyle({ style: 'LIGHT' }).catch(() => {}); if (S.rem.on) schedule(); }
 }
-window.claude?.hot?.snapshot?.(() => ({ S }));
-window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+boot({});
 }
