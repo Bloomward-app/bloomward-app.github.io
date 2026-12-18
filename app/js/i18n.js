@@ -6,7 +6,7 @@ window.I18N = {
 de: {
   name: 'Deutsch',
   ui: {
-    appName: 'Lebenskompass',
+    appName: 'Bloomward',
     h1: 'Was treibt dich an?',
     lead: 'Markiere, was dir Energie gibt, sag, wie sehr dich ein paar Sätze treffen – und dein Kompass zeigt dir, welche Antreiber dein Leben mit Sinn füllen und welche Tätigkeiten dich glücklicher machen.',
     lang: 'Sprache',
@@ -38,7 +38,7 @@ de: {
     compassP: 'Jede Antwort lässt die Blätter deiner Antreiber wachsen.',
     compassEmpty: 'Noch leer – tipp los',
     site: 'Zur Website', privacy: 'Datenschutz', imprint: 'Impressum',
-    coffeeH: 'Hat dir dein Kompass etwas gebracht?', coffeeP: 'Der Lebenskompass ist kostenlos und bleibt es. Wenn er dir geholfen hat, kannst du mir einen Kaffee spendieren.', coffeeBtn: 'Kaffee spendieren',
+    coffeeH: 'Hat dir dein Kompass etwas gebracht?', coffeeP: 'Bloomward ist kostenlos und bleibt es. Wenn es dir geholfen hat, kannst du mir einen Kaffee spendieren.', coffeeBtn: 'Kaffee spendieren',
     order: 'Reihenfolge aller Antreiber',
     formula: (a, b, c) => `Am lebendigsten bist du, wenn du ${a.verb} und ${b.verb}. Dein dritter Anker: ${c.s}.`
   },
@@ -61,7 +61,7 @@ de: {
 en: {
   name: 'English',
   ui: {
-    appName: 'Life Compass',
+    appName: 'Bloomward',
     h1: 'What drives you?',
     lead: 'Mark what gives you energy, say how much a few sentences ring true – and your compass shows which drivers fill your life with meaning and which activities make you happier.',
     lang: 'Language',
@@ -93,7 +93,7 @@ en: {
     compassP: 'Every answer makes the petals of your drivers grow.',
     compassEmpty: 'Still empty – start tapping',
     site: 'Website', privacy: 'Privacy', imprint: 'Legal notice',
-    coffeeH: 'Did your compass give you something?', coffeeP: 'Life Compass is free and will stay free. If it helped you, you can buy me a coffee.', coffeeBtn: 'Buy me a coffee',
+    coffeeH: 'Did your compass give you something?', coffeeP: 'Bloomward is free and will stay free. If it helped you, you can buy me a coffee.', coffeeBtn: 'Buy me a coffee',
     order: 'All drivers in order',
     formula: (a, b, c) => `You feel most alive when you ${a.verb} and ${b.verb}. Your third anchor: ${c.s}.`
   },
@@ -116,7 +116,7 @@ en: {
 es: {
   name: 'Español',
   ui: {
-    appName: 'Brújula vital',
+    appName: 'Bloomward',
     h1: '¿Qué te mueve?',
     lead: 'Marca lo que te da energía, di cuánto te identificas con unas frases y tu brújula te mostrará qué motores dan sentido a tu vida y qué actividades te hacen más feliz.',
     lang: 'Idioma',
@@ -127,7 +127,7 @@ es: {
     marked: n => n ? `${n} actividad${n > 1 ? 'es' : ''} marcada${n > 1 ? 's' : ''}` : 'Aún no has marcado nada',
     next: 'Seguir con los valores',
     valsH: '¿Cuánto te identificas con esto?',
-    valsIntro: 'Fíate de tu intuición. 1 es «nada que ver conmigo», 5 es «soy totalmente yo».',
+    valsIntro: 'Fíate de tu intuición. 1 es «nada que ver conmigo», 5 es «me describe totalmente».',
     low: '1 = nada', high: '5 = totalmente',
     back: 'Atrás', toRes: 'Ver resultado',
     answered: (n, t) => `${n} de ${t} respondidas`,
@@ -148,9 +148,9 @@ es: {
     compassP: 'Cada respuesta hace crecer los pétalos de lo que te mueve.',
     compassEmpty: 'Aún vacía: empieza a tocar',
     site: 'Sitio web', privacy: 'Privacidad', imprint: 'Aviso legal',
-    coffeeH: '¿Te ha aportado algo tu brújula?', coffeeP: 'Brújula vital es gratuita y lo seguirá siendo. Si te ha ayudado, puedes invitarme a un café.', coffeeBtn: 'Invítame a un café',
+    coffeeH: '¿Te ha aportado algo tu brújula?', coffeeP: 'Bloomward es gratis y lo seguirá siendo. Si te ha ayudado, puedes invitarme a un café.', coffeeBtn: 'Invítame a un café',
     order: 'Orden de todos tus motores',
-    formula: (a, b, c) => `Tu mejor energía aparece cuando ${a.verb} y ${b.verb}. Tu tercer ancla: ${c.s}.`
+    formula: (a, b, c) => `Tu mejor energía aparece cuando ${a.verb} y ${b.verb}. Tu tercera ancla: ${c.s}.`
   },
   drivers: {
     kre: { n: 'Crear y dar forma', s: 'Crear', verb: 'creas algo propio', d: 'Quieres dejar huella: ideas, objetos, espacios, sonidos. La plenitud llega cuando lo que tienes en la cabeza se hace realidad.', sh: 'Sin una vía creativa te inquietas. El perfeccionismo puede impedirte empezar.', st: 'Resérvate 60 minutos solo para crear, sin objetivo y sin público.', id: ['Un proyecto de 30 días: un dibujo, una foto o un párrafo al día', 'Un curso de cerámica, serigrafía o carpintería', 'Reparar algo roto y hacerlo más bonito'] },
@@ -171,13 +171,13 @@ es: {
 fr: {
   name: 'Français',
   ui: {
-    appName: 'Boussole de vie',
+    appName: 'Bloomward',
     h1: 'Qu’est-ce qui te fait avancer ?',
     lead: 'Indique ce qui te donne de l’énergie, dis à quel point quelques phrases te ressemblent – et ta boussole te montre ce qui donne du sens à ta vie et quelles activités te font du bien.',
     lang: 'Langue',
     tabs: ['Activités', 'Valeurs', 'Résultat'],
     actsH: 'Qu’est-ce qui te donne de l’énergie ?',
-    actsIntro: 'Touche les activités où tu perds la notion du temps ou qui te remplissent d’énergie, que tu les pratiques souvent ou que tu en rêves seulement. Un toucher : « j’aime », deux : « ça me nourrit », un troisième efface.',
+    actsIntro: 'Touche les activités où tu perds la notion du temps ou qui te remplissent d’énergie, que tu les pratiques souvent ou que tu en rêves seulement. Touche une fois pour « J’aime », deux fois pour « Ça me nourrit », une troisième fois pour effacer.',
     like: 'J’aime', love: 'Ça me nourrit', tap: 'Toucher',
     marked: n => n ? `${n} activité${n > 1 ? 's' : ''} cochée${n > 1 ? 's' : ''}` : 'Rien de coché pour l’instant',
     next: 'Passer aux valeurs',
@@ -185,7 +185,7 @@ fr: {
     valsIntro: 'Fie-toi à ton instinct. 1 veut dire « pas du tout moi », 5 « c’est tout à fait moi ».',
     low: '1 = pas du tout', high: '5 = tout à fait',
     back: 'Retour', toRes: 'Voir le résultat',
-    answered: (n, t) => `${n} sur ${t} répondues`,
+    answered: (n, t) => `${n} phrase${n > 1 ? 's' : ''} évaluée${n > 1 ? 's' : ''} sur ${t}`,
     resH: 'Ta boussole',
     resEmpty: 'Ton résultat apparaîtra ici dès que tu auras coché des activités ou évalué des phrases.',
     start: 'C’est parti',
@@ -203,7 +203,7 @@ fr: {
     compassP: 'Chaque réponse fait grandir les pétales de tes moteurs.',
     compassEmpty: 'Encore vide – commence à toucher',
     site: 'Site web', privacy: 'Confidentialité', imprint: 'Mentions légales',
-    coffeeH: 'Ta boussole t’a apporté quelque chose\u00a0?', coffeeP: 'Boussole de vie est gratuite et le restera. Si elle t’a été utile, tu peux m’offrir un café.', coffeeBtn: 'Offre-moi un café',
+    coffeeH: 'Ta boussole t’a apporté quelque chose\u00a0?', coffeeP: 'Bloomward est gratuit et le restera. S’il t’a été utile, tu peux m’offrir un café.', coffeeBtn: 'Offre-moi un café',
     order: 'Ordre de tous tes moteurs',
     formula: (a, b, c) => `Tu es pleinement toi-même quand tu ${a.verb} et que tu ${b.verb}. Ton troisième point d’ancrage : ${c.s}.`
   },

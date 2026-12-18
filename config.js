@@ -9,7 +9,7 @@ window.SITE = {
 
   // Postanschrift fürs Impressum (Pflicht, sobald der Kaffee-Link aktiv ist).
   // Eigene Adresse oder die eines Impressum-Dienstes – kein Postfach.
-  street: 'Güterbahnhofstr 5',      // z. B. 'Musterstraße 1'
+  street: 'Güterbahnhofstr. 5',      // z. B. 'Musterstraße 1'
   city: '91025 Erlangen',        // z. B. '12345 Musterstadt'
 
   // Kontakt-E-Mail (am besten eine eigene Adresse nur für die App)
@@ -23,8 +23,8 @@ window.SITE = {
   // Leer lassen = es steht „Bald auch als iPhone-App“.
   appStore: '',
 
-  // GoatCounter-Code für die anonyme Besucherzählung, z. B. 'lebenskompass'
-  // (deine Statistik liegt dann unter https://lebenskompass.goatcounter.com).
+  // GoatCounter-Code für die anonyme Besucherzählung, z. B. 'meinname'
+  // (deine Statistik liegt dann unter https://CODE.goatcounter.com, hier: https://fatjeotan.goatcounter.com).
   // Leer lassen = keine Zählung.
   counter: 'fatjeotan'
 };

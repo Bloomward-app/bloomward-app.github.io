@@ -1,19 +1,11 @@
-# Lebenskompass – Website
+# Bloomward – Website
 
-Statische Website (keine Datenbank, keine Cookies, kein Tracking).
+Statische Website: keine Datenbank, keine Cookies, nur eine anonyme Besucherzählung (GoatCounter).
 
-- `config.js` – **deine Angaben** (Name, Adresse, E-Mail, Kaffee-Link, App-Store-Link)
-- `index.html` – Startseite (4 Sprachen)
-- `app/` – Web-Version des Tests (Kopie des App-Codes aus dem Projekt, Ordner `www/`)
-- `datenschutz.html`, `impressum.html` – Rechtstexte (Inhalt in `js/legal.js`)
-- `js/site.js` – Texte der Startseite in allen Sprachen
+- `config.js`: Angaben für Impressum, Kaffee-Link, App-Store-Link, Zähler
+- `index.html`, `en.html`, `es.html`, `fr.html`: Startseite in vier Sprachen
+- `app/`: Web-Version des Tests
+- `datenschutz.html`, `impressum.html`: Rechtstexte (Inhalt in `js/legal.js`)
+- `js/site.js`: Texte der Startseite
 
-## Online stellen mit GitHub Pages (kostenlos)
-
-1. Auf github.com ein Konto anlegen (Zwei-Faktor-Anmeldung einschalten).
-2. Neues **öffentliches** Repository anlegen, z. B. `lebenskompass`.
-3. (Bereits erledigt.)
-4. *Settings → Pages → Branch: main / root → Save.*
-5. Nach ein bis zwei Minuten ist die Seite erreichbar unter `https://DEINNAME.github.io/lebenskompass/`.
-
-Eigene Adresse (z. B. `lebenskompass-app.de`): bei einem Domain-Anbieter kaufen und unter *Settings → Pages → Custom domain* eintragen.
+Veröffentlicht mit GitHub Pages (*Settings → Pages → Branch: main / root*).

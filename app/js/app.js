@@ -16,7 +16,7 @@ const Pref = window.capacitorPreferences?.Preferences;
 const ShareP = window.capacitorShare?.Share;
 const SB = window.capacitorStatusBar?.StatusBar;
 
-const KEY = 'lebenskompass-v1', OLD_HKEY = 'lebenskompass-history';
+const KEY = 'bloomward-v1', OLD_KEYS = ['lebenskompass-v1', 'lebenskompass-history', 'lebenskompass-site-lang'];
 const Store = {
   async get(k) {
     try { if (native && Pref) return (await Pref.get({ key: k })).value; return localStorage.getItem(k); } catch (e) { return null; }
@@ -80,7 +80,6 @@ function renderStatic() {
   if (onSite) {
     const f = $('sitelinks'); f.hidden = false;
     const home = { de: 'index.html', en: 'en.html', es: 'es.html', fr: 'fr.html' }[S.lang] || 'index.html';
-    try { localStorage.setItem('lebenskompass-site-lang', S.lang); } catch (e) {}
     f.innerHTML = `<a href="../${home}">${T.ui.site}</a><a href="../datenschutz.html">${T.ui.privacy}</a><a href="../impressum.html">${T.ui.imprint}</a>`;
   }
 }
@@ -141,9 +140,9 @@ function renderRes() {
     <div><b>${u.step}</b>${d.st}</div></div></article>`).join('')}</div>
   <h3 class="sub">${u.allH}</h3>
   <div class="bars">${bars(r)}</div>
-  ${coffeeBox()}
   ${fav.length || likes.length ? `<h3 class="sub">${u.nowH}</h3><div class="chips">${fav.concat(likes).map(x => `<span>${x}</span>`).join('')}</div><p class="ok">${u.nowNote}</p>` : ''}
   ${tryA.length ? `<h3 class="sub">${u.tryH}</h3><div class="chips try">${tryA.map(x => `<span>${x}</span>`).join('')}</div><p class="ok">${u.tryNote}</p>` : ''}
+  ${coffeeBox()}
   <div class="row"><button class="btn coral" id="share">${u.share}</button><span class="ok" id="cmsg" aria-live="polite"></span><button class="btn ghost" id="reset">${u.reset}</button></div>
   <p class="note">${u.note}</p>`;
 }
@@ -155,7 +154,8 @@ function summary() {
   return [u.appName, '', u.formula(t[0], t[1], t[2]), '',
     ...t.map((d, i) => `${i + 1}. ${d.n}\n${d.d}\n${u.step}: ${d.st}\n`),
     `${u.order}: ${r.map(d => d.s).join(' › ')}`,
-    fav.length ? `\n${u.love}: ${fav.join(', ')}` : ''].join('\n');
+    fav.length ? `\n${u.love}: ${fav.join(', ')}` : '',
+    onSite ? `\n${new URL('../', location.href).href}` : ''].join('\n');
 }
 
 function go(s) {
@@ -177,23 +177,27 @@ function coffeeBox() {
   const u = T.ui;
   return `<div class="coffee"><h3>${u.coffeeH}</h3><p>${u.coffeeP}</p><a class="btn" id="coffeeBtn" href="${esc(window.SITE.coffee)}" target="_blank" rel="noopener">${u.coffeeBtn}</a></div>`;
 }
-function count(path, title) { try { window.goatcounter?.count?.({ path, title, event: true }); } catch (e) {} }
+// Anonyme Besucherzählung bei GoatCounter (nur Website): eine einfache Anfrage, kein fremdes Skript,
+// es wird nichts auf dem Gerät gespeichert oder ausgelesen.
+function count(path, title, event = true) {
+  const code = window.SITE?.counter;
+  if (!onSite || !/^[a-z0-9-]{2,40}$/.test(code || '')) return;
+  const q = new URLSearchParams({ p: path, t: title, r: event ? '' : document.referrer, rnd: Math.random().toString(36).slice(2, 7) });
+  if (event) q.set('e', 'true');
+  const url = `https://${code}.goatcounter.com/count?${q}`;
+  try { if (navigator.sendBeacon && navigator.sendBeacon(url)) return; } catch (e) {}
+  new Image().src = url;
+}
 const counted = {};
-function countOnce(path, title) { if (!counted[path] && window.goatcounter?.count) { counted[path] = 1; count(path, title); } }
+function countOnce(path, title) { if (!counted[path] && window.SITE) { counted[path] = 1; count(path, title); } }
 function loadSite() {
   if (!onSite) return;
   const s = document.createElement('script');
   s.src = '../config.js';
   s.onload = () => {
-    const code = window.SITE?.counter;
-    if (/^[a-z0-9-]{2,40}$/.test(code || '')) {
-      const g = document.createElement('script');
-      g.async = true; g.src = 'https://gc.zgo.at/count.js';
-      g.dataset.goatcounter = `https://${code}.goatcounter.com/count`;
-      g.onload = () => { if (S.step === 2 && (marked() || answered())) countOnce('ergebnis-angezeigt', 'Ergebnis angezeigt'); };
-      document.head.appendChild(g);
-    }
-    if (S.step === 2) renderRes();
+    const c = document.querySelector('link[rel=canonical]');
+    count(c ? new URL(c.href).pathname : location.pathname, document.title, false);
+    if (S.step === 2) { renderRes(); if (marked() || answered()) countOnce('ergebnis-angezeigt', 'Ergebnis angezeigt'); }
   };
   document.head.appendChild(s);
 }
@@ -213,7 +217,11 @@ $('vals').addEventListener('click', e => {
   b.parentNode.querySelectorAll('button').forEach(x => { const on = S.v[id] === +x.dataset.n; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
   refresh();
 });
-$('lang').addEventListener('change', e => { S.lang = e.target.value; renderAll(); });
+$('lang').addEventListener('change', e => {
+  S.lang = e.target.value;
+  if (onSite) { try { localStorage.setItem('bloomward-lang', S.lang); } catch (err) {} } // ausdrückliche Wahl gilt auch für die Website
+  renderAll();
+});
 document.addEventListener('click', async e => {
   const t = e.target.closest('[data-s],[data-go],button,a#coffeeBtn');
   if (!t) return;
@@ -245,9 +253,12 @@ document.addEventListener('click', async e => {
 async function boot(d) {
   if (d && d.S) S = { ...fresh(), ...d.S };
   else {
-    try { const x = JSON.parse(await Store.get(KEY)); if (x && x.r) S = { ...fresh(), ...x }; } catch (e) {}
+    try {
+      const x = JSON.parse(await Store.get(KEY) || await Store.get(OLD_KEYS[0])); // Antworten aus der Zeit vor der Umbenennung übernehmen
+      if (x && x.r) S = { ...fresh(), ...x };
+    } catch (e) {}
   }
-  Store.del(OLD_HKEY); // früherer Verlauf wird nicht mehr gespeichert
+  OLD_KEYS.forEach(k => Store.del(k)); // alte Einträge (inkl. früherem Verlauf) entfernen
   delete S.j; delete S.rem; // Notizen und Erinnerung gibt es nur in der iPhone-App
   if (S.step > 2) S.step = 2;
   S.lang = pickLang();
