@@ -52,8 +52,6 @@ h2{font-size:clamp(30px,4vw,44px)}
 .faqw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,88px);align-items:start}
 .faqh{position:sticky;top:32px}
 .eyebrow{display:inline-block;margin:0 0 16px;padding:5px 12px;border-radius:999px;background:var(--coral);color:var(--on);font-size:13px;font-weight:700;letter-spacing:.1em}
-.faqm{margin:22px 0 0;color:var(--mut);font-size:16px}
-.faqm a{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
 #faq{display:grid;gap:12px}
 #faq details{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:0 22px;transition:box-shadow .2s,border-color .2s}
 #faq details[open]{border-color:transparent;box-shadow:0 14px 34px -20px rgba(43,20,51,.5)}
