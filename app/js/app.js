@@ -83,8 +83,8 @@ function leadText(r) {
   return T.ui.formula(t3[0], t3[1], c);
 }
 function rank(sc) {
-  const max = Math.max(...Object.values(sc));
-  return K.map(k => ({ ...drv(k), sc: sc[k], rel: max > 0 ? sc[k] / max : 0 })).sort((a, b) => b.sc - a.sc);
+  const clean = x => Math.round(x * 1e5) / 1e5, max = clean(Math.max(...Object.values(sc)));
+  return K.map(k => ({ ...drv(k), raw: sc[k], sc: clean(sc[k]), rel: max > 0 ? clean(sc[k]) / max : 0 })).sort((a, b) => b.raw - a.raw);
 }
 
 // ---------- Darstellung ----------
@@ -164,9 +164,8 @@ function renderRes() {
   const likes = A.filter(x => S.r[x.id] === 1).map(x => T.acts[x.i]);
   $('res').innerHTML = `
   ${!show ? `<div class="hint"><p>${few ? u.few : u.flat}</p><button class="btn ghost" data-go="${m < 4 ? 0 : 1}">${u.addMore}</button></div>` : n < V.length ? `<div class="hint"><p>${n ? u.partial(n, V.length) : u.noVals(V.length)}</p><button class="btn ghost" data-go="1">${u.goOn}</button></div>` : m < 8 ? `<p class="hint">${u.thin(V.length)}</p>` : ''}
-  ${show ? `<div class="top">${t3.map((d, i) => `<article><div class="medal">${i + 1}</div><h3>${d.n}</h3><p>${d.d}</p>
-    ${gentle && d.k === 'hel' ? `<div class="give"><b>${u.give}</b><p>${d.sh2}</p><ul>${d.id2.map(x => `<li>${x}</li>`).join('')}</ul><p>${d.st2}</p></div>` : ''}
-    <div class="det"><div><b>${u.bloom}</b><ul>${d.id.map(x => `<li>${x}</li>`).join('')}</ul></div>
+  ${show ? `<div class="top">${t3.map(d => gentle && d.k === 'hel' ? { ...d, id: d.id2, sh: d.sh2, st: d.st2, soft: true } : d).map((d, i) => `<article><div class="medal">${i + 1}</div><h3>${d.n}</h3><p>${d.d}</p>
+    <div class="det"><div><b>${d.soft ? u.bloom2 : u.bloom}</b><ul>${d.id.map(x => `<li>${x}</li>`).join('')}</ul></div>
     <div><b>${u.watch}</b>${d.sh}</div>
     <div><b>${u.step}</b>${d.st}</div>
     <div><b>${u.job}</b><p class="jq">${d.jq}</p><p class="jf">${d.jf}</p></div></div></article>`).join('')}</div>
@@ -192,7 +191,8 @@ function shareUrl() {
 }
 // Kurz und ohne Persönliches: nur die drei stärksten Antreiber
 function summary() {
-  const u = T.ui, t = top3(rank(scoreMap())).t3, url = shareUrl();
+  const u = T.ui, tp = top3(rank(scoreMap())), t = tp.t3, url = shareUrl();
+  if (tp.flat || !t.length || marked() + answered() < 4) return url ? `${u.recText} ${url}` : u.recText;
   return [`${u.myC}: ${t.map((d, i) => `${i + 1}. ${d.n}`).join(' · ')}`, url ? `\n${u.yours} ${url}` : ''].join('\n');
 }
 
@@ -258,6 +258,8 @@ $('vals').addEventListener('click', e => {
   if (S.v[id] === n) delete S.v[id]; else S.v[id] = n;
   b.parentNode.querySelectorAll('button').forEach(x => { const on = S.v[id] === +x.dataset.n; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
   if (S.v[id]) b.closest('li').classList.remove('miss');
+  const g = document.querySelector('[data-t=toRes]');
+  if (g.dataset.sure && answered() === V.length) { delete g.dataset.sure; g.textContent = T.ui.toRes; }
   refresh();
 });
 $('lang').addEventListener('change', e => {

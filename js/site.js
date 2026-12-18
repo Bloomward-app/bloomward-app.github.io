@@ -155,6 +155,8 @@ function render(lang) {
     $('#chips').innerHTML = D ? Object.values(D).map((d, i) => `<li>${petal(i % 3 === 0 ? '#ffc83a' : '#ff5b4d')}<div><b>${d.n}</b><span>${d.d}</span></div></li>`).join('') : '';
     const names = D ? Object.values(D).map(d => d.n).join(', ') : '';
     $('#faq').innerHTML = t.faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${q}</summary><p>${a.replace('{D}', names)}</p></details>`).join('');
+    // Link „Wie wird das berechnet?“ aus dem Ergebnis: passende Antwort gleich öffnen
+    if (location.hash === '#faq' && $('#faq').children[6]) $('#faq').children[6].open = true;
     $('#privL').innerHTML = t.privL.map((x, i) => `<li>${i === 2 && counterCode() ? t.privC : x}</li>`).join('');
     const store = safeUrl(C.appStore);
     $('#store').outerHTML = store ? `<a id="store" class="btn light" href="${esc(store)}">${t.ctaStore}</a>` : `<span id="store" class="soon">${t.soon}</span>`;
